@@ -33,6 +33,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          # Habilita GitHub Pages (build type = GitHub Actions) desde el propio
+          # workflow. Evita el fallo "Get Pages site failed" en el primer despliegue
+          # cuando Pages todavía no está activado en Settings.
+          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
