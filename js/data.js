@@ -1,226 +1,221 @@
 /* ==========================================================================
    RED TEAM FIELD MANUAL — Technical Reference Datasets
    MITRE ATT&CK, Tool Arsenal, Ports, Hashcat, Event IDs, OPSEC, Checklists
-   Toda la guía orbita alrededor del principio OPSEC: cada técnica incluye su
-   coste de telemetría y la consideración operativa para el operador.
    ========================================================================== */
 
 window.RT_DATA = {
-  /* ------------------------------------------------------------------------
-     MITRE ATT&CK — 14 tácticas Enterprise. Cada una incluye:
-       objective  : por qué la ejecuta un Red Team
-       techniques : técnicas/sub-técnicas clave
-       detection  : telemetría Blue Team que la delata
-       opsec      : consideración OPSEC del operador (el eje de la guía)
-     ------------------------------------------------------------------------ */
+  // ATT&CK Enterprise v20.1. Cada ficha ilustra una técnica y sus referencias
+  // defensivas. Las medidas en español son recomendaciones editoriales.
   mitreTactics: [
     {
-      id: "TA0043",
-      name: "Reconnaissance",
-      es: "Reconocimiento",
-      objective: "Recopilar información pasiva y activa sobre la organización objetivo (superficie externa, empleados, ASN, tecnologías y filtraciones) para planificar la operación.",
-      techniques: [
-        "T1595 Active Scanning (Vulnerability / Wordlist Scanning)",
-        "T1592 Gather Victim Host Information",
-        "T1589 Gather Victim Identity Information (Emails, Credenciales)",
-        "T1590 Gather Victim Network Information (DNS, WHOIS, Certificados CT)",
-        "T1593 Search Open Websites/Domains (OSINT, GitHub, Shodan)"
+      id: "TA0043", name: "Reconnaissance", es: "Reconocimiento",
+      technique: "T1594 · Consulta de sitios web de la organización",
+      strategy: "DET0810", controls: ["M1056"],
+      sources: "Registros web, CDN y avisos del personal",
+      detection: [
+        "Revisa aumentos inusuales de consultas a directorios de personal y documentos públicos. Compara el patrón con el de los buscadores legítimos.",
+        "Contrasta avisos de contactos sospechosos con la información publicada. La consulta de fuentes externas puede no dejar rastro interno."
       ],
-      detection: "Monitorización de registros de Certificate Transparency, alertas de escaneo perimetral en WAF/IDS, búsqueda de secretos expuestos en repositorios públicos y monitoreo de consultas DNS anómalas.",
-      opsec: "Prioriza fuentes pasivas (CT, DNS pasivo, Shodan/Censys ya cacheado) sobre tráfico directo. Todo escaneo activo debe salir de IPs desechables, nunca de la infraestructura C2. El recon activo es la primera huella atribuible: sepáralo por completo."
+      mitigation: [
+        "Revisa los datos personales y metadatos antes de publicar documentos. Asigna un responsable a cada directorio público.",
+        "Retira información obsoleta y exige autenticación para documentos internos. El contenido público seguirá siendo consultable."
+      ]
     },
     {
-      id: "TA0042",
-      name: "Resource Development",
-      es: "Desarrollo de Recursos",
-      objective: "Establecer infraestructura aislada y resiliente (dominios categorizados, redirectors, servidores C2, cuentas y artefactos de prueba) antes del inicio operativo.",
-      techniques: [
-        "T1583 Acquire Infrastructure (Domains, VPS, CDN/Redirectors)",
-        "T1584 Compromise Infrastructure",
-        "T1585 Establish Accounts (Sock Puppets categorizados)",
-        "T1587 Develop Capabilities (Payloads autorizados, herramientas custom)",
-        "T1588 Obtain Capabilities (Tooling open-source, diccionarios, certificados)"
+      id: "TA0042", name: "Resource Development", es: "Desarrollo de recursos",
+      technique: "T1583 · Adquisición de infraestructura",
+      strategy: "DET0895", controls: ["M1056"],
+      sources: "Avisos de protección de marca, correo y DNS corporativo",
+      detection: [
+        "Contrasta los avisos sobre dominios parecidos a la marca con el inventario de dominios y proveedores autorizados.",
+        "Comprueba si hay mensajes recibidos o consultas DNS hacia esos dominios. La similitud del nombre por sí sola no acredita un abuso."
       ],
-      detection: "Threat Intelligence externa sobre dominios recién registrados (NRDs) similares a la marca (typosquatting), análisis de certificados TLS emitidos y reputación de ASN.",
-      opsec: "Envejece dominios (aged domains) y categorízalos antes de la operación. Cada función (phishing / C2 / exfil) usa infraestructura separada para que quemar una no comprometa las demás. Despliega con IaC efímera para destruir y rehacer sin dejar rastro reutilizable."
+      mitigation: [
+        "Mantén un proceso de verificación y denuncia de suplantaciones ante el proveedor correspondiente.",
+        "Bloquea los destinos confirmados como fraudulentos en los controles de correo y navegación. Esta medida limita la exposición interna a recursos que gestiona un tercero."
+      ]
     },
     {
-      id: "TA0001",
-      name: "Initial Access",
-      es: "Acceso Inicial",
-      objective: "Validar la resiliencia del perímetro humano, lógico o físico para obtener un primer punto de apoyo controlado dentro del entorno objetivo.",
-      techniques: [
-        "T1566 Phishing (.001 Attachment / .002 Link / .003 Service)",
-        "T1190 Exploit Public-Facing Application",
-        "T1133 External Remote Services (VPN, Citrix, RDP, SSH)",
-        "T1078 Valid Accounts (Password Spraying / Credential Stuffing)",
-        "T1195 Supply Chain Compromise",
-        "T1621 Multi-Factor Authentication Request Generation (MFA Fatigue)"
+      id: "TA0001", name: "Initial Access", es: "Acceso inicial",
+      technique: "T1133 · Servicios de acceso remoto externo",
+      strategy: "DET0354", controls: ["M1032", "M1035"],
+      sources: "Proveedor de identidad, VPN e inventario de dispositivos",
+      detection: [
+        "Correlaciona accesos remotos satisfactorios desde dispositivos desconocidos con el historial de la cuenta y el estado de gestión del equipo.",
+        "Revisa los accesos seguidos de actividad ajena al puesto. Contrasta los cambios de ubicación con viajes, redes corporativas y turnos."
       ],
-      detection: "Telemetría de pasarelas de correo (SPF/DKIM/DMARC), detección de autenticaciones anómalas (impossible travel, MFA fatigue), logs de WAF y alertas de EDR ante procesos hijos de navegadores/Office.",
-      opsec: "El acceso inicial es irreversible en términos de ruido: un spray mal medido bloquea cuentas y delata la operación. Calcula el umbral de bloqueo (lockout) y aplica low-and-slow. El payload se detona en un solo host; valídalo antes contra un clon del EDR objetivo."
+      mitigation: [
+        "Exige autenticación multifactor resistente al phishing para el acceso remoto y revisa las excepciones.",
+        "Restringe los servicios remotos a usuarios y equipos autorizados. Retira permisos al terminar contratos o cambiar funciones."
+      ]
     },
     {
-      id: "TA0002",
-      name: "Execution",
-      es: "Ejecución",
-      objective: "Evaluar la capacidad de los controles de endpoint (EDR, AppLocker, WDAC, CLM) para bloquear o detectar la ejecución de código autorizado.",
-      techniques: [
-        "T1059 Command and Scripting Interpreter (.001 PowerShell, .003 cmd, .004 Bash)",
-        "T1047 Windows Management Instrumentation",
-        "T1106 Native API (ejecución in-process)",
-        "T1053 Scheduled Task/Job",
-        "T1204 User Execution"
+      id: "TA0002", name: "Execution", es: "Ejecución",
+      technique: "T1204 · Ejecución iniciada por el usuario",
+      strategy: "DET0478", controls: ["M1038", "M1040"],
+      sources: "Pasarela de correo, descargas y registros de procesos del equipo",
+      detection: [
+        "Relaciona la apertura de un archivo recibido con procesos inesperados iniciados por el lector de documentos o el navegador.",
+        "Comprueba la firma, el origen y la frecuencia del programa en equipos similares. Revisa si corresponde a una actualización aprobada."
       ],
-      detection: "Sysmon Event ID 1 (Process Creation), PowerShell Script Block Logging (Event ID 4104), AMSI telemetry, políticas de Constrained Language Mode (CLM) y AppLocker/WDAC.",
-      opsec: "Evita el patrón fork-and-run (procesos hijo cmd.exe/powershell.exe/rundll32.exe): es la relación padre-hijo más detectada (Sysmon ID 1). Prefiere ejecución en memoria (BOFs, in-process). Nunca lances PowerShell sin considerar Script Block Logging + AMSI."
+      mitigation: [
+        "Aplica políticas de ejecución que solo permitan aplicaciones aprobadas en equipos sensibles.",
+        "Activa la protección de comportamiento del equipo y limita la creación de procesos desde aplicaciones ofimáticas cuando el trabajo lo permita."
+      ]
     },
     {
-      id: "TA0003",
-      name: "Persistence",
-      es: "Persistencia",
-      objective: "Comprobar si un operador puede mantener acceso tras reinicios o rotaciones rutinarias sin disparar alertas de integridad del sistema.",
-      techniques: [
-        "T1547 Boot or Logon Autostart Execution (Registry Run Keys)",
-        "T1543 Create or Modify System Process (Windows Service / Systemd)",
-        "T1053 Scheduled Task/Job (Cron / Task Scheduler)",
-        "T1546 Event Triggered Execution (WMI Subscriptions)",
-        "T1098 Account Manipulation (SSH Keys, Entra ID App Roles, Shadow Credentials)"
+      id: "TA0003", name: "Persistence", es: "Persistencia",
+      technique: "T1053 · Tareas programadas",
+      strategy: "DET0094", controls: ["M1047", "M1026"],
+      sources: "Historial del programador de tareas, inventario de software y registro de cambios",
+      detection: [
+        "Compara tareas nuevas o modificadas con el inventario aprobado. Revisa el propietario, el programa asociado y la cuenta de ejecución.",
+        "Relaciona la primera ejecución con el alta de la tarea y comprueba si coincide con un despliegue autorizado."
       ],
-      detection: "Sysmon Event ID 12/13/14 (Registry), Event ID 4698 (Scheduled Tasks), Event ID 7045 (New Service), Auditd en Linux sobre /etc/systemd y crontabs.",
-      opsec: "La persistencia es el mayor riesgo de detección a largo plazo: cada mecanismo es un IoC durmiente. Documenta TODO lo que plantes para el cleanup. Prefiere persistencia de identidad (certificados AD CS, Shadow Credentials, claves de App) sobre artefactos en disco."
+      mitigation: [
+        "Limita la administración de tareas privilegiadas y utiliza cuentas de servicio con los permisos mínimos necesarios.",
+        "Audita periódicamente tareas y propietarios. Retira las que ya no tengan una función justificada tras comprobar sus dependencias."
+      ]
     },
     {
-      id: "TA0004",
-      name: "Privilege Escalation",
-      es: "Escalada de Privilegios",
-      objective: "Identificar configuraciones débiles de permisos, servicios, ACLs o identidades que permitan pasar de usuario estándar a privilegios administrativos o SYSTEM/root.",
-      techniques: [
-        "T1548 Abuse Elevation Control Mechanism (UAC, Sudo, SUID)",
-        "T1068 Exploitation for Privilege Escalation",
-        "T1134 Access Token Manipulation",
-        "T1574 Hijack Execution Flow (DLL Search Order, LD_PRELOAD)",
-        "T1649 Steal or Forge Authentication Certificates (AD CS)"
+      id: "TA0004", name: "Privilege Escalation", es: "Elevación de privilegios",
+      technique: "T1548 · Abuso de mecanismos de elevación",
+      strategy: "DET0345", controls: ["M1026", "M1028"],
+      sources: "Auditoría de privilegios, registros del sistema y autorizaciones administrativas",
+      detection: [
+        "Revisa discrepancias entre la identidad que inicia una aplicación y el nivel de privilegios que obtiene.",
+        "Cruza las elevaciones inusuales con las solicitudes de administración temporal, las ventanas de mantenimiento y los cambios de política."
       ],
-      detection: "Event ID 4672 (Special Privileges Assigned), monitoreo de cambios en grupos privilegiados (4728/4732), auditoría de plantillas AD CS y monitorización de binarios SUID/Capabilities.",
-      opsec: "Prefiere rutas de escalada por configuración (ACLs, AD CS, delegación) frente a exploits de kernel/memoria, que son ruidosos e inestables y pueden tumbar el host (impacto no autorizado). La escalada por identidad no genera crash dumps ni alertas de EDR en memoria."
+      mitigation: [
+        "Separa las cuentas administrativas de las de uso diario y concede privilegios con caducidad.",
+        "Centraliza la configuración de los mecanismos de elevación del sistema operativo y controla quién puede modificarla."
+      ]
     },
     {
-      id: "TA0005",
-      name: "Defense Evasion",
-      es: "Evasión de Defensas",
-      objective: "Medir la profundidad real de la telemetría defensiva (más allá de firmas estáticas) evaluando comportamiento en memoria, logs y controles de red.",
-      techniques: [
-        "T1027 Obfuscated Files or Information",
-        "T1055 Process Injection",
-        "T1562 Impair Defenses (ETW/AMSI patching)",
-        "T1218 System Binary Proxy Execution (LOLBins/LOLBAS)",
-        "T1036 Masquerading"
+      id: "TA0005", name: "Stealth", es: "Ocultación",
+      technique: "T1036 · Suplantación de la apariencia de un recurso legítimo",
+      strategy: "DET0127", controls: ["M1045", "M1022"],
+      sources: "Inventario de aplicaciones, firmas digitales y registros de ejecución",
+      detection: [
+        "Compara nombre, editor, firma y ubicación de los programas con el catálogo de software aprobado.",
+        "Investiga las discrepancias con el equipo de despliegue. Valora si otros equipos con la misma versión presentan los mismos metadatos."
       ],
-      detection: "Sysmon Event ID 8 (CreateRemoteThread), Event ID 10 (ProcessAccess), ETW Threat Intelligence (ETW-Ti), análisis de pila de llamadas (call stack) y correlación SIEM de LOLBins.",
-      opsec: "Deshabilitar defensas (T1562) es en sí mismo un IoC de alta fidelidad: apagar el EDR o parchear ETW/AMSI dispara alertas inmediatas. La mejor evasión es NO generar el evento, no suprimirlo. Mide el EDR; no lo apagues salvo que el escenario lo exija."
+      mitigation: [
+        "Exige firmas de editores de confianza para el software gestionado y revisa las excepciones.",
+        "Restringe la escritura en directorios de aplicaciones y protege los paquetes de distribución frente a cambios no autorizados."
+      ]
     },
     {
-      id: "TA0006",
-      name: "Credential Access",
-      es: "Acceso a Credenciales",
-      objective: "Evaluar la exposición de secretos en memoria, directorio activo, almacenes DPAPI, repositorios internos y tokens cloud.",
-      techniques: [
-        "T1003 OS Credential Dumping (.001 LSASS, .002 SAM, .003 NTDS.dit, .006 DCSync)",
-        "T1558 Steal or Forge Kerberos Tickets (.003 Kerberoasting, .004 AS-REP, .001 Golden)",
-        "T1555 Credentials from Password Stores (DPAPI, Keychain, Browsers)",
-        "T1110 Brute Force / Password Spraying",
-        "T1557 Adversary-in-the-Middle (LLMNR/NBT-NS, NTLM Relay)"
+      id: "TA0112", name: "Defense Impairment", es: "Deterioro de las defensas",
+      technique: "T1685 · Desactivación o modificación de herramientas de seguridad",
+      strategy: "DET0497", controls: ["M1054", "M1018"],
+      sources: "Consola de seguridad, registros de cambios y supervisión independiente de sensores",
+      detection: [
+        "Alerta si una herramienta de protección deja de informar mientras el equipo sigue activo en el inventario de red.",
+        "Contrasta cambios en las políticas de protección con las aprobaciones registradas. Descarta fallos generales de conectividad o mantenimiento."
       ],
-      detection: "Sysmon Event ID 10 sobre lsass.exe, Credential Guard / LSA Protection (RunAsPPL), Event ID 4769 (TGS RC4 0x17 anómalo), Event ID 4662 (DCSync) y bloqueo de LLMNR/mDNS.",
-      opsec: "Tocar LSASS es de los actos más monitorizados (Sysmon ID 10, handle access): prefiere técnicas que no abran handle a lsass.exe (DPAPI remoto, DCSync, Kerberoast offline). El cracking es 100% offline y de ruido cero: externaliza ahí todo lo posible."
+      mitigation: [
+        "Activa la protección contra manipulaciones y administra la configuración desde una consola restringida.",
+        "Separa los permisos de administración de seguridad de los de uso cotidiano. Conserva los avisos en un sistema independiente."
+      ]
     },
     {
-      id: "TA0007",
-      name: "Discovery",
-      es: "Descubrimiento",
-      objective: "Mapear topología de red interna, relaciones de confianza en Active Directory, servicios internos, roles cloud y rutas hacia las Crown Jewels.",
-      techniques: [
-        "T1087 Account Discovery (Domain / Local / Cloud)",
-        "T1482 Domain Trust Discovery",
-        "T1046 Network Service Discovery",
-        "T1069 Permission Groups Discovery (BloodHound / LDAP)",
-        "T1526 Cloud Service Discovery"
+      id: "TA0006", name: "Credential Access", es: "Acceso a credenciales",
+      technique: "T1003 · Obtención de credenciales del sistema operativo",
+      strategy: "DET0234", controls: ["M1043", "M1026"],
+      sources: "Alertas de protección de credenciales y auditoría de procesos privilegiados",
+      detection: [
+        "Investiga avisos de acceso anómalo a recursos protegidos de autenticación. Identifica el proceso, el editor y la cuenta implicada.",
+        "Contrasta el acceso con diagnósticos autorizados y revisa la actividad posterior de las identidades potencialmente afectadas."
       ],
-      detection: "Detección de consultas LDAP masivas (Microsoft Defender for Identity / MDI), enumeración SAMR/NetSessionEnum, escaneos de puertos internos desde endpoints de usuario.",
-      opsec: "El Discovery es donde más operadores se queman: un BloodHound con SharpHound -c All en un entorno con MDI genera una ráfaga LDAP anómala. Fracciona la recolección, usa métodos sigilosos (sin sesiones) y deja que las consultas Cypher trabajen offline sobre el grafo ya recolectado."
+      mitigation: [
+        "Habilita el aislamiento de credenciales que admita el sistema operativo y controla su estado desde la consola de gestión.",
+        "Reduce el número de administradores locales y separa las identidades privilegiadas por entorno."
+      ]
     },
     {
-      id: "TA0008",
-      name: "Lateral Movement",
-      es: "Movimiento Lateral",
-      objective: "Validar la segmentación de red, políticas de Tiering (Tier 0/1/2) y autenticación entre sistemas para alcanzar activos críticos.",
-      techniques: [
-        "T1021 Remote Services (.002 SMB, .006 WinRM, .001 RDP, SSH, WMI/DCOM)",
-        "T1550 Use Alternate Authentication Material (PtH, PtT, Overpass-the-Hash)",
-        "T1570 Lateral Tool Transfer",
-        "T1563 Remote Service Session Hijacking"
+      id: "TA0007", name: "Discovery", es: "Descubrimiento",
+      technique: "T1069 · Consulta de grupos y permisos",
+      strategy: "DET0179", controls: [],
+      sources: "Auditoría del directorio, consultas de identidad y actividad de aplicaciones",
+      detection: [
+        "Revisa consultas de pertenencia a grupos que se aparten del volumen y alcance habituales de la cuenta.",
+        "Distingue las sincronizaciones del directorio y las revisiones de permisos aprobadas de la actividad de aplicaciones sin esa función."
       ],
-      detection: "Event ID 4624 Tipo 3 (Network) y Tipo 10 (RemoteInteractive), Event ID 5140/5145 (Admin Shares), restricciones de Firewall entre estaciones de trabajo y segmentación de Tier 0.",
-      opsec: "Respeta el modelo de Tiering: nunca expongas credenciales Tier 0 en un host Tier 1/2 (los recoge un dump posterior del defensor). Elige el canal según su huella: WMI/DCOM evita el servicio que crea PsExec (7045), pero deja 4624 Tipo 3. Mueve herramientas solo en memoria."
+      mitigation: [
+        "Las consultas de grupos son una función legítima del directorio. Revisa los permisos adicionales que permiten leer información sensible.",
+        "Limita el alcance de las integraciones de identidad y retira autorizaciones obsoletas sin interrumpir las consultas necesarias."
+      ]
     },
     {
-      id: "TA0009",
-      name: "Collection",
-      es: "Colección",
-      objective: "Localizar y recopilar de forma controlada la evidencia que demuestra el acceso a los objetivos definidos en el alcance (Crown Jewels).",
-      techniques: [
-        "T1039 Data from Network Shared Drive (SYSVOL, File Shares)",
-        "T1213 Data from Information Repositories (SharePoint, Confluence, Git)",
-        "T1114 Email Collection",
-        "T1560 Archive Collected Data",
-        "T1005 Data from Local System"
+      id: "TA0008", name: "Lateral Movement", es: "Movimiento lateral",
+      technique: "T1021.001 · Escritorio remoto (RDP)",
+      strategy: "DET0327", controls: ["M1030", "M1035"],
+      sources: "Sesiones de escritorio remoto, registros de autenticación y flujos entre segmentos",
+      detection: [
+        "Revisa conexiones internas de escritorio remoto entre equipos sin relación de administración conocida.",
+        "Relaciona la sesión con la actividad posterior en el destino y comprueba si el origen y la cuenta corresponden al equipo de soporte asignado."
       ],
-      detection: "DLP (Data Loss Prevention), auditoría de acceso a ficheros sensibles (Event ID 4663), alertas de lectura masiva en repositorios internos o SharePoint.",
-      opsec: "Recolecta solo la prueba mínima que demuestra el objetivo (una captura, un fichero canary), nunca el dato real productivo: exfiltrar PII/PCI real es un riesgo legal y de cumplimiento. La lectura masiva dispara DLP; sé quirúrgico y registra cada fichero tocado."
+      mitigation: [
+        "Separa redes de usuarios y administración. Permite conexiones de gestión únicamente desde orígenes autorizados.",
+        "Limita el acceso remoto a quienes lo necesiten y revisa los permisos tras cambios de puesto o finalización de tareas."
+      ]
     },
     {
-      id: "TA0011",
-      name: "Command and Control",
-      es: "Comando y Control (C2)",
-      objective: "Verificar la capacidad de NDR, proxies TLS y firewalls de salida para detectar canales de comunicación persistentes, beaconing o túneles.",
-      techniques: [
-        "T1071 Application Layer Protocol (.001 Web HTTP/S, .004 DNS)",
-        "T1572 Protocol Tunneling (SOCKS, TUN, SSH)",
-        "T1090 Proxy (.002 External / Multi-hop Redirectors)",
-        "T1102 Web Service (SaaS / Cloud APIs — Domain Fronting)",
-        "T1573 Encrypted Channel"
+      id: "TA0009", name: "Collection", es: "Recopilación",
+      technique: "T1213 · Datos de repositorios de información",
+      strategy: "DET0413", controls: ["M1018", "M1047"],
+      sources: "Auditoría de repositorios, bibliotecas documentales y aplicaciones conectadas",
+      detection: [
+        "Identifica lecturas o descargas de muchas colecciones sensibles por una identidad que normalmente solo utiliza una de ellas.",
+        "Compara la actividad con migraciones, copias de seguridad y exportaciones autorizadas. Comprueba qué información llegó a consultarse."
       ],
-      detection: "Análisis de beaconing (periodicidad y entropía en tráfico HTTP/DNS), inspección TLS/SSL, huellas JA3/JA4 anómalas y restricción de egress en servidores críticos.",
-      opsec: "El beaconing regular es la firma más fácil de cazar: aplica Sleep alto + Jitter (≥30-40%) para romper la periodicidad. Alinea el perfil Malleable (URIs, User-Agent, headers) con el tráfico legítimo del entorno y cuida la huella JA3/JA4 del cliente TLS."
+      mitigation: [
+        "Asigna acceso por función y revisa periódicamente miembros, enlaces compartidos y permisos heredados.",
+        "Audita las exportaciones de información sensible y solicita a los responsables de los datos que revisen las excepciones."
+      ]
     },
     {
-      id: "TA0010",
-      name: "Exfiltration",
-      es: "Exfiltración",
-      objective: "Evaluar si los controles DLP y de egress permiten o detectan la salida controlada de datos de prueba (canary files) fuera del perímetro.",
-      techniques: [
-        "T1041 Exfiltration Over C2 Channel",
-        "T1048 Exfiltration Over Alternative Protocol (DNS, ICMP, SFTP)",
-        "T1567 Exfiltration Over Web Service (.002 Cloud Storage, Webhooks)",
-        "T1030 Data Transfer Size Limits (Chunking / Throttling)"
+      id: "TA0011", name: "Command and Control", es: "Mando y control",
+      technique: "T1071 · Protocolos de la capa de aplicación",
+      strategy: "DET0444", controls: ["M1037", "M1031"],
+      sources: "Pasarela web, DNS corporativo y conexiones atribuidas a procesos",
+      detection: [
+        "Examina comunicaciones repetidas con destinos infrecuentes y comprueba si la aplicación de origen necesita acceso a Internet.",
+        "Contrasta el destino con los servicios contratados y la actividad de equipos equivalentes. Descarta actualizaciones y sincronizaciones legítimas."
       ],
-      detection: "Umbrales anómalos de volumen saliente en proxy/firewall, inspección DNS de subdominios de alta entropía, políticas CASB y bloqueo de almacenamiento en la nube no autorizado.",
-      opsec: "Prefiere canales que se mezclen con el negocio (servicios cloud ya aprobados: SharePoint, OneDrive, GitHub) sobre DNS/ICMP, hoy muy monitorizados. Fracciona (chunking) y limita la tasa (throttling) para no cruzar umbrales de volumen. Usa solo datos canary autorizados."
+      mitigation: [
+        "Aplica políticas de salida por función del equipo y canaliza el tráfico web por pasarelas gestionadas.",
+        "Utiliza controles de prevención de intrusiones para destinos maliciosos confirmados. Revisa los bloqueos y sus excepciones."
+      ]
     },
     {
-      id: "TA0040",
-      name: "Impact",
-      es: "Impacto",
-      objective: "Demostrar (sin causar disrupción real ni destrucción en producción) el riesgo de negocio asociado a integridad, disponibilidad o fraude.",
-      techniques: [
-        "T1565 Data Manipulation (demostrado en entorno controlado)",
-        "T1531 Account Access Removal",
-        "T1486 Data Encrypted for Impact (simulación inocua con ficheros canary)",
-        "T1496 Resource Hijacking"
+      id: "TA0010", name: "Exfiltration", es: "Exfiltración",
+      technique: "T1567 · Transferencia de datos a través de servicios web",
+      strategy: "DET0548", controls: ["M1057", "M1021"],
+      sources: "Prevención de pérdida de datos (DLP), auditoría de nube y pasarela web",
+      detection: [
+        "Relaciona la lectura de documentos clasificados con cargas a destinos externos ajenos a los espacios corporativos aprobados.",
+        "Comprueba la identidad, el destinatario, la sensibilidad y el resultado de la transferencia. Distingue intentos bloqueados de envíos completados."
       ],
-      detection: "Monitorización de integridad de archivos (FIM), alertas tempranas en sistemas de backup/VSS y control estricto de cambios en sistemas transaccionales.",
-      opsec: "El impacto NUNCA se ejecuta de verdad en producción: se demuestra la capacidad (acceso a la consola de backup, al VSS, a la transacción) sin pulsar el gatillo. Toda acción destructiva requiere aprobación explícita del White Team y un entorno controlado."
+      mitigation: [
+        "Aplica controles de prevención de pérdida de datos según la clasificación y el destinatario autorizado.",
+        "Restringe las cargas a servicios web no aprobados y habilita un canal corporativo para compartir información con terceros."
+      ]
+    },
+    {
+      id: "TA0040", name: "Impact", es: "Impacto",
+      technique: "T1486 · Cifrado de datos con impacto en la disponibilidad",
+      strategy: "DET0215", controls: ["M1040", "M1053"],
+      sources: "Monitorización de archivos, estado de servicios y consola de copias de seguridad",
+      detection: [
+        "Correlaciona cambios masivos de archivos con errores de lectura, pérdida de disponibilidad y avisos de protección del equipo.",
+        "Contrasta el intervalo con trabajos de mantenimiento y confirma con negocio qué funciones se han interrumpido."
+      ],
+      mitigation: [
+        "Habilita la protección de comportamiento frente a cambios destructivos en archivos críticos.",
+        "Mantén copias aisladas y comprueba la restauración, la integridad de los datos y el cumplimiento de los objetivos RTO y RPO."
+      ]
     }
   ],
 

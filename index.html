@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Red Team Field Manual — Guía Técnica de Campo &amp; TLPT</title>
-  <meta name="description" content="Guía de campo técnica y exhaustiva sobre Red Team: metodología, TIBER-EU, MITRE ATT&CK, fases operativas, infraestructura C2, Active Directory, Kerberos, AD CS, Pivoting, Cloud y utilidades interactivas." />
+  <meta name="description" content="Manual de Red Team y defensa para entornos autorizados. Incluye DORA, TIBER-ES, métricas del SOC, respuesta a incidentes, protección de datos, evidencias y recuperación." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -20,21 +20,21 @@
         <span class="brand-badge">RT</span>
         <span>Red Team Field Manual</span>
       </a>
-      <span class="brand-sub">TLPT / ATT&amp;CK v16</span>
+      <span class="brand-sub">TLPT / Defensa</span>
     </div>
 
     <div class="topbar-center">
-      <button class="search-trigger" id="openSearchBtn" type="button">
+      <button class="search-trigger" id="openSearchBtn" type="button" aria-label="Buscar en la guía">
         <span class="search-trigger-left">
           <span>🔍</span>
-          <span>Buscar técnicas, comandos, MITRE, herramientas...</span>
+          <span>Buscar en la guía…</span>
         </span>
         <span class="kbd">Ctrl + K</span>
       </button>
     </div>
 
     <div class="topbar-actions">
-      <button class="icon-btn accent" id="openVarsBtn" type="button" title="Configurar IPs, dominio y credenciales en todos los comandos">
+      <button class="icon-btn accent" id="openVarsBtn" type="button" title="Variables de ejemplo. Usa solo datos ficticios.">
         ⚙️ <span class="hide-sm">Variables de Campo</span>
       </button>
       <button class="icon-btn" id="themeToggle" type="button">☀️ Modo Claro</button>
@@ -48,7 +48,7 @@
         <div class="sidebar-group-title">Doctrina &amp; Marco</div>
         <a class="nav-link active" href="#sec-fundamentos"><span class="nav-num">01</span> Qué es un Red Team</a>
         <a class="nav-link" href="#sec-opsec"><span class="nav-num">02</span> Doctrina OPSEC &amp; Noise Budget</a>
-        <a class="nav-link" href="#sec-mitre"><span class="nav-num">03</span> MITRE ATT&amp;CK &amp; Kill Chain</a>
+        <a class="nav-link" href="#sec-mitre"><span class="nav-num">03</span> Matriz MITRE ATT&amp;CK v20.1</a>
         <a class="nav-link" href="#sec-fases"><span class="nav-num">04</span> Fases Operativas (11)</a>
       </div>
 
@@ -77,7 +77,17 @@
         <a class="nav-link" href="#sec-matrices"><span class="nav-num">17</span> Matrices (Puertos / Hashcat / Logs)</a>
         <a class="nav-link" href="#sec-utilidades"><span class="nav-num">18</span> Utilidades Interactivas</a>
         <a class="nav-link" href="#sec-checklist"><span class="nav-num">19</span> Checklist Operativo</a>
-        <a class="nav-link" href="#sec-reporting"><span class="nav-num">20</span> Reporting &amp; Purple Handover</a>
+        <a class="nav-link" href="#sec-reporting"><span class="nav-num">20</span> Informes y métricas del SOC</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Defensa y resiliencia</div>
+        <a class="nav-link" href="#sec-controles"><span class="nav-num">21</span> Controles e identidad</a>
+        <a class="nav-link" href="#sec-incidentes"><span class="nav-num">22</span> Respuesta a incidentes</a>
+        <a class="nav-link" href="#sec-notificaciones"><span class="nav-num">23</span> Notificaciones RGPD y DORA</a>
+        <a class="nav-link" href="#sec-evidencias"><span class="nav-num">24</span> Evidencias y privacidad</a>
+        <a class="nav-link" href="#sec-recuperacion"><span class="nav-num">25</span> Recuperación y continuidad</a>
+        <a class="nav-link" href="#sec-fuentes"><span class="nav-num">26</span> Fuentes y versiones</a>
       </div>
     </aside>
 
@@ -87,36 +97,32 @@
 
         <!-- HERO -->
         <section class="hero">
-          <div class="hero-eyebrow"><span class="pulse-dot"></span> Guía Técnica de Campo · Uso Exclusivo Autorizado / TLPT</div>
+          <div class="hero-eyebrow"><span class="pulse-dot"></span> Uso exclusivo autorizado · Defensa revisada el 14 dic 2026</div>
           <h1>Manual Técnico de Operaciones Red Team</h1>
           <p>
-            Referencia operativa end-to-end para ejercicios de emulación de adversarios y pruebas de penetración guiadas por inteligencia (<strong>TLPT / TIBER-EU</strong>). Configura tus <strong>Variables de Campo</strong> arriba para adaptar automáticamente la sintaxis de todos los comandos de la guía a tu laboratorio o entorno autorizado.
+            Guía para equipos de seguridad y responsables de servicio. Consulta el marco de las pruebas basadas en amenazas (TLPT), mide la respuesta del centro de operaciones de seguridad (SOC) y comprueba la recuperación del servicio. Usa solo datos ficticios en esta página.
           </p>
           <div class="hero-cta-row">
-            <a href="#sec-fases" class="btn btn-primary">Explorar Fases Operativas</a>
-            <a href="#sec-ad" class="btn btn-secondary">Playbook Active Directory</a>
-            <a href="#sec-utilidades" class="btn btn-secondary">Utilidades de Campo</a>
+            <a href="#sec-incidentes" class="btn btn-primary">Responder a un incidente</a>
+            <a href="#sec-reporting" class="btn btn-secondary">Medir la respuesta</a>
+            <a href="#sec-fuentes" class="btn btn-secondary">Consultar fuentes</a>
           </div>
           <div class="stats-grid">
             <div class="stat-card">
-              <div class="stat-val">20 Secciones</div>
-              <div class="stat-label">Playbook OPSEC-First</div>
+              <div class="stat-val">26 secciones</div>
+              <div class="stat-label">Manual de campo y defensa</div>
             </div>
             <div class="stat-card">
-              <div class="stat-val">14 Tácticas</div>
-              <div class="stat-label">MITRE ATT&amp;CK + nota OPSEC</div>
+              <div class="stat-val">ATT&amp;CK</div>
+              <div class="stat-label">Enterprise v20.1 · 15 tácticas</div>
             </div>
             <div class="stat-card">
-              <div class="stat-val">45+ Tools</div>
-              <div class="stat-label">Arsenal con Noise Rating</div>
+              <div class="stat-val">47 fichas</div>
+              <div class="stat-label">Catálogo de herramientas</div>
             </div>
             <div class="stat-card">
-              <div class="stat-val">Noise Budget</div>
-              <div class="stat-label">Coste de telemetría por acción</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-val">100% Static</div>
-              <div class="stat-label">Listo para GitHub Pages</div>
+              <div class="stat-val">UE y España</div>
+              <div class="stat-label">DORA, RGPD y TIBER-ES</div>
             </div>
           </div>
         </section>
@@ -132,15 +138,15 @@
           </div>
 
           <p>
-            Un ejercicio de <strong>Red Team</strong> es una evaluación de seguridad holística, encubierta y orientada a objetivos (<em>objective-driven</em>) que emula las <strong>Tácticas, Técnicas y Procedimientos (TTPs)</strong> de actores de amenaza reales (APTs o grupos de ciberdelincuencia relevantes para el sector de la organización). A diferencia de un pentest convencional, cuyo objetivo es enumerar el mayor número posible de vulnerabilidades dentro de un alcance acotado, el Red Team evalúa la <strong>resiliencia real de personas, procesos y tecnología</strong>: si un adversario puede comprometer activos críticos (<em>Crown Jewels</em>) y cuánto tarda el SOC (<strong>Blue Team</strong>) en detectar, investigar y contener la intrusión.
+            Un <strong>Red Team</strong> emula el comportamiento de un adversario dentro de los límites autorizados para evaluar cómo responden las personas, los procesos y la tecnología. La pregunta de negocio puede ser si una interrupción de pagos se detectaría a tiempo y quién podría restaurar el servicio. Un ejercicio interno y una <strong>TLPT regulada</strong> tienen requisitos de supervisión y documentación distintos.
           </p>
 
           <div class="callout opsec">
-            <span class="callout-title">Principio "Assume Breach" y Pirámide del Dolor</span>
-            El Red Teaming moderno parte de la premisa <em>Assume Breach</em>: no basta con fortalecer el perímetro; hay que validar qué ocurre cuando un atacante ya dispone de un punto de apoyo interno. Siguiendo la <strong>Pirámide del Dolor</strong> de David Bianco, el Red Team se centra en el nivel más alto —los <strong>TTPs</strong>— obligando al Blue Team a construir detecciones conductuales duraderas en lugar de depender únicamente de hashes o IPs efímeras (IoCs).
+            <span class="callout-title">Cómo interpretar los resultados</span>
+            En un escenario de <em>compromiso supuesto</em> se da por hecho que ya ocurrió un incidente. El informe debe separar ese supuesto de los hechos observados. Si se parte de una cuenta comprometida, los resultados por sí solos no permiten juzgar la eficacia del inicio de sesión.
           </div>
 
-          <h3>Comparativa Técnica de Evaluaciones Ofensivas y Colaborativas</h3>
+          <h3>Qué pregunta responde cada evaluación</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -156,51 +162,51 @@
                 <tr>
                   <td><strong>Objetivo Principal</strong></td>
                   <td>Identificar y clasificar vulnerabilidades conocidas (CVEs / misconfigs).</td>
-                  <td>Explotar fallos en un alcance concreto para medir impacto técnico.</td>
-                  <td>Lograr objetivos de negocio (<em>flags</em>) emulando un adversario real sin ser detectado.</td>
+                  <td>Valorar el impacto técnico dentro de un alcance acotado.</td>
+                  <td>Evaluar la resiliencia de funciones de negocio ante amenazas relevantes.</td>
                   <td>Maximizar la cobertura de detección y respuesta mediante colaboración directa.</td>
                 </tr>
                 <tr>
                   <td><strong>Conocimiento del Blue Team</strong></td>
                   <td>Anunciado / Programado.</td>
-                  <td>Generalmente anunciado (lista blanca habitual).</td>
-                  <td><strong>Encubierto (Zero-Knowledge)</strong>; solo conoce el <em>White Team</em>.</td>
+                  <td>Depende de las condiciones acordadas.</td>
+                  <td>El equipo de control conoce el ejercicio. La información que recibe el equipo defensor depende del marco aplicable.</td>
                   <td>Totalmente transparente e interactivo en tiempo real.</td>
                 </tr>
                 <tr>
                   <td><strong>Alcance y Vectores</strong></td>
                   <td>Rangos IP / Apps concretas.</td>
                   <td>Web, API, red interna/externa delimitada.</td>
-                  <td><strong>Holístico:</strong> Tecnología + Ingeniería Social + Identidad + Cloud + Físico.</td>
+                  <td>Funciones y sistemas autorizados, con límites explícitos para terceros.</td>
                   <td>TTPs priorizados del mapa MITRE ATT&amp;CK.</td>
                 </tr>
                 <tr>
-                  <td><strong>Ruido y OPSEC</strong></td>
-                  <td>Muy alto (escáneres automáticos).</td>
-                  <td>Medio-Alto (prioriza cobertura en poco tiempo).</td>
-                  <td><strong>Muy bajo (Stealth / Low &amp; Slow)</strong> para evitar quemar infraestructura.</td>
-                  <td>Controlado por caso de prueba atómico.</td>
+                  <td><strong>Producto principal</strong></td>
+                  <td>Inventario priorizado.</td>
+                  <td>Informe técnico delimitado.</td>
+                  <td>Evaluación de riesgos y plan de corrección.</td>
+                  <td>Controles revisados con pruebas de su eficacia.</td>
                 </tr>
                 <tr>
                   <td><strong>Métricas Clave</strong></td>
                   <td>Nº de CVEs por severidad CVSS.</td>
                   <td>Cadenas de explotación y hallazgos críticos.</td>
-                  <td><strong>MTTD</strong>, <strong>MTTC</strong>, rutas hacia Crown Jewels y tasa de detección.</td>
-                  <td>% de cobertura en heatmap ATT&amp;CK y nuevas reglas SIEM/EDR.</td>
+                  <td>Impacto en el servicio y tiempos de respuesta.</td>
+                  <td>Proporción de controles con evidencia de mejora.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3>Marcos Regulatorios y Estándares de Referencia</h3>
+          <h3 id="sub-dora">DORA, TIBER-EU, TIBER-ES y CBEST</h3>
           <div class="card-grid">
             <div class="card">
               <div class="card-header">
                 <h4 class="card-title">TIBER-EU &amp; DORA</h4>
-                <span class="badge badge-cyan">Banco Central Europeo</span>
+                <span class="badge badge-cyan">Unión Europea</span>
               </div>
               <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">
-                <em>Threat Intelligence-based Ethical Red Teaming</em>. Marco europeo de referencia para <strong>TLPT (Threat-Led Penetration Testing)</strong> sobre sistemas críticos en producción. Obligatorio para entidades financieras sistémicas bajo el reglamento europeo <strong>DORA</strong>. Divide el ejercicio en: Preparación, TTI (Threat Intelligence), Ejecución Red Team (mapeada a ATT&amp;CK) y Cierre / Purple Teaming.
+                El <a href="#ref-dora">art. 26 de DORA</a> exige TLPT a las entidades financieras identificadas por la autoridad competente, con las exclusiones previstas en el apartado 1. La frecuencia general es al menos una vez cada tres años y la autoridad puede ajustarla. Las pruebas cubren algunas o todas las funciones esenciales o importantes en sistemas de producción activos. El <a href="#ref-tlpt">Reglamento Delegado 2025/1190</a> desarrolla los requisitos.
               </p>
             </div>
             <div class="card">
@@ -209,20 +215,21 @@
                 <span class="badge badge-purple">Bank of England</span>
               </div>
               <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">
-                Pionero desde 2016 en pruebas guiadas por inteligencia contra infraestructuras financieras críticas. Exige proveedores acreditados independientes de Inteligencia de Amenazas (TTI) y de Red Team, supervisión estricta de riesgos y ejercicios <em>live</em> contra funciones críticas de negocio.
+                <a href="#ref-cbest">CBEST</a> es el marco británico para entidades financieras e infraestructuras de mercado participantes. Su guía describe la interacción con los reguladores, las responsabilidades y los entregables. Una evaluación bajo este marco no acredita por sí sola el cumplimiento de DORA.
               </p>
             </div>
             <div class="card">
               <div class="card-header">
-                <h4 class="card-title">Roles Operativos: Red / Blue / White / Purple</h4>
+                <h4 class="card-title">Equipos y responsabilidades</h4>
                 <span class="badge badge-amber">Gobernanza</span>
               </div>
               <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">
-                <strong>White Team:</strong> Árbitros internos que aprueban el RoE, gestionan el <em>Deconfliction</em> y custodian el <em>Kill Switch</em>.<br />
-                <strong>Red Team:</strong> Operadores que ejecutan la emulación.<br />
-                <strong>Blue Team:</strong> SOC / CERT / DFIR encargado de detectar y responder sin aviso previo.<br />
-                <strong>Purple Team:</strong> Función de convergencia post-operación.
+                El <strong>equipo de control</strong> (<em>Control Team</em>, denominado antes <em>White Team</em> en TIBER-EU) coordina el ejercicio y gestiona sus riesgos. El equipo rojo emula al adversario y el azul se ocupa de la defensa. En el <em>purple teaming</em> ambos contrastan sus observaciones.
               </p>
+            </div>
+            <div class="card">
+              <div class="card-header"><h4 class="card-title">TIBER-EU y TIBER-ES</h4><span class="badge badge-emerald">España</span></div>
+              <p>El <a href="#ref-tiber">Eurosistema actualizó TIBER-EU en 2025</a> para alinearlo con DORA e hizo obligatoria la colaboración <em>purple</em> en ese marco. El Banco de España, la CNMV y la DGSFP colaboran en <a href="#ref-es">TIBER-ES</a>. Distingue la participación voluntaria en TIBER-ES de una obligación individual de TLPT.</p>
             </div>
           </div>
         </section>
@@ -238,12 +245,12 @@
           </div>
 
           <p>
-            En un ejercicio Red Team realista la métrica no es <em>qué puedes hacer</em>, sino <em>qué puedes hacer sin ser detectado</em>. La <strong>OPSEC (Operations Security)</strong> es el eje alrededor del cual gira cada decisión técnica de esta guía: antes de ejecutar cualquier acción, el operador evalúa su <strong>coste de telemetría</strong> (qué eventos genera) frente al valor que aporta hacia los objetivos (<em>Crown Jewels</em>). A este cálculo lo llamamos <strong>Noise Budget</strong> (presupuesto de ruido).
+            La seguridad de las operaciones (OPSEC) incluye proteger la información y limitar el riesgo para el servicio. Las etiquetas de «ruido» de esta guía son estimaciones cualitativas. La configuración, el volumen normal y la calidad de los registros varían entre entornos. Una etiqueta no permite predecir la detección ni certificar la eficacia de un control.
           </p>
 
           <div class="callout danger">
             <span class="callout-title">Requisito innegociable: Autorización</span>
-            Todas las técnicas de esta guía se aplican <strong>únicamente</strong> sobre sistemas con autorización escrita explícita (RoE firmado, cartas de autorización, alcance acordado). Fuera de ese marco son ilegales. El operador trabaja siempre dentro del alcance, respeta las exclusiones y mantiene el canal de <em>Deconfliction</em> abierto 24/7.
+            El uso de esta guía exige autorización escrita, alcance y exclusiones documentados. Confirma los permisos de terceros y los límites sobre datos personales. Si existe riesgo para las personas, pérdida de servicio o dudas sobre un incidente real, detén la actividad y avisa al responsable por el canal acordado.
           </div>
 
           <h3>Principios Rectores de OPSEC</h3>
@@ -275,13 +282,13 @@
           </div>
 
           <div class="callout opsec">
-            <span class="callout-title">Deconfliction, Kill Switch &amp; OPSEC del Operador</span>
-            El <strong>Deconfliction</strong> permite al White Team distinguir en segundos la simulación de un incidente real (lista de IPs de origen, hashes de artefactos, cuentas de prueba). El <strong>Kill Switch</strong> detiene toda la operación de forma inmediata y verificable. Además, el operador protege su propia atribución: VPN de gestión dedicada, equipos limpios sin datos personales, comunicaciones cifradas fuera de banda y ningún artefacto que enlace la operación con el individuo o la firma fuera del reporte.
+            <span class="callout-title">Si aparece una alerta durante un ejercicio</span>
+            El equipo de control contrasta los hechos con los registros autorizados. Una coincidencia de horario o de origen es insuficiente para descartar un incidente real. Ante la duda, conserva los registros y activa el <a href="#sec-incidentes">proceso de respuesta</a>. Documenta quién confirma la parada y quién autoriza la reanudación.
           </div>
 
           <h3 id="sub-noise-budget">Matriz de Presupuesto de Ruido (Noise Budget)</h3>
           <p style="font-size:0.9rem;color:var(--text-secondary);">
-            Referencia rápida del coste de telemetría de las acciones más comunes. Úsala para decidir <em>cómo</em> lograr un objetivo con la menor huella posible.
+            Interpreta las etiquetas como descripciones orientativas. Comprueba la salud de la recogida de registros antes de extraer conclusiones sobre la visibilidad del SOC.
           </p>
           <div class="table-wrap">
             <table>
@@ -298,25 +305,29 @@
           <div class="section-header">
             <div>
               <span class="section-tag">Sección 03 // Taxonomía de Adversarios</span>
-              <h2>MITRE ATT&amp;CK &amp; Unified Kill Chain</h2>
+              <h2>Matriz MITRE ATT&amp;CK Enterprise v20.1</h2>
             </div>
-            <span class="badge badge-cyan">14 Tácticas Enterprise</span>
+            <span class="badge badge-cyan">15 tácticas</span>
           </div>
 
           <p>
-            Mientras que la <strong>Cyber Kill Chain</strong> clásica de Lockheed Martin (7 fases lineales) modela el acceso inicial clásico, la <strong>Unified Kill Chain (UKC)</strong> de Paul Pols amplía el modelo a <strong>18 fases cíclicas</strong> agrupadas en <em>Initial Foothold</em>, <em>Network Propagation</em> y <em>Actions on Objectives</em>. Por su parte, <strong>MITRE ATT&amp;CK Enterprise</strong> actúa como el diccionario granular universal de tácticas (<em>el porqué</em>) y técnicas (<em>el cómo</em>). Haz clic en cualquier táctica para inspeccionar sus técnicas y señales de detección:
+            Las cadenas de ataque agrupan hechos en fases. <strong>MITRE ATT&amp;CK</strong> clasifica comportamientos por la finalidad perseguida (táctica) y el método observado (técnica). Un mismo incidente puede incluir varias tácticas sin seguir un orden fijo. La <em>Unified Kill Chain</em> y ATT&amp;CK ofrecen perspectivas complementarias.
           </p>
-
-          <div class="mitre-grid" id="mitreGrid"></div>
-          <div class="mitre-detail-box" id="mitreDetail"></div>
+          <p>Selecciona una táctica para consultar un ejemplo, sus fuentes de datos y medidas de detección y mitigación. Los identificadores enlazan a MITRE. Las recomendaciones en español son orientativas y cubren la técnica elegida como ejemplo.</p>
+          <div class="mitre-grid" id="mitreGrid" role="group" aria-label="Tácticas de ATT&amp;CK Enterprise"></div>
+          <div class="mitre-detail-box" id="mitreDetail" tabindex="-1" role="region" aria-labelledby="mitreTitle"></div>
+          <div class="callout tip">
+            <span class="callout-title">Cómo comparar informes anteriores</span>
+            En la v16, <em>Defense Evasion</em> agrupaba comportamientos que en la v20.1 se reparten entre <em>Stealth</em> (TA0005) y <em>Defense Impairment</em> (TA0112). Revisa las técnicas observadas antes de trasladar las conclusiones de un informe antiguo. Consulta las <a href="#sub-attack">preguntas de revisión defensiva</a> y el <a href="#ref-mitre">historial de versiones</a>.
+          </div>
         </section>
 
-        <!-- SECTION 03: FASES OPERATIVAS -->
+        <!-- SECTION 04: FASES OPERATIVAS -->
         <section class="guide-section" id="sec-fases">
           <div class="section-header">
             <div>
               <span class="section-tag">Sección 04 // Ciclo de Vida Completo</span>
-              <h2>Las 11 Fases de una Operación Red Team</h2>
+              <h2>Las 11 fases del manual</h2>
             </div>
             <div style="display:flex;gap:8px;">
               <button class="icon-btn" id="expandAllPhases" type="button">Expandir todo</button>
@@ -332,7 +343,7 @@
               </button>
               <div class="phase-body">
                 <p>Definición formal de objetivos (<em>Crown Jewels</em> / <em>Flags</em>), reglas de enfrentamiento (<strong>Rules of Engagement</strong>), activos excluidos (sistemas médicos, disponibilidad crítica), ventanas horarias, protocolo de <em>Deconfliction</em> (para distinguir un ataque real de la simulación) y firma de cartas de autorización.</p>
-                <p>En modelos TLPT, el equipo de <strong>Targeted Threat Intelligence (TTI)</strong> perfila 2 o 3 grupos APT reales que operan contra la industria objetivo y produce el <em>Red Team Test Plan (RTTP)</em> con escenarios mapeados a MITRE ATT&amp;CK.</p>
+                <p>Esta división en once fases es una convención editorial. Las exigencias de supervisión y los informes de una TLPT regulada se rigen por la <a href="#ref-tlpt">normativa aplicable</a>. El informe de inteligencia y el plan de pruebas son documentos distintos.</p>
               </div>
             </div>
 
@@ -1334,11 +1345,10 @@ prowler aws --severity critical high</pre>
             </div>
           </div>
 
-          <h3 id="sub-purple">Purple Teaming, Atomic Red Team &amp; Métricas (MTTD / MTTC)</h3>
+          <h3 id="sub-purple">Colaboración del equipo defensor y métricas</h3>
           <div class="callout tip">
-            <span class="callout-title">Valor real de la operación: de Hallazgo a Detección</span>
-            Tras concluir la fase encubierta, el Red Team ejecuta pruebas reproducibles (por ejemplo con <strong>Atomic Red Team</strong>) junto al SOC para medir:
-            <strong>MTTD</strong> (<em>Mean Time to Detect</em>: tiempo desde la ejecución técnica hasta la alerta en SIEM/EDR) y <strong>MTTC</strong> (<em>Mean Time to Contain</em>: tiempo hasta el triaje y contención). Cada brecha se documenta con su regla <strong>Sigma</strong>, configuración <strong>Sysmon</strong> o política de hardening correspondiente.
+            <span class="callout-title">Cómo interpretar una alerta</span>
+            El SOC distingue el registro de un evento, la emisión de una alerta, su confirmación y la contención verificada. Acuerda qué instante se utilizará para cada uno y publica el número de casos medidos. La <a href="#sub-metricas">sección de métricas</a> incluye un ejemplo calculado.
           </div>
 
           <div class="code-card">
@@ -1488,7 +1498,7 @@ Invoke-AtomicTest T1087.002 -TestNumbers 1
             <div class="tab-panel" id="tab-util-encoder">
               <div class="utility-panel">
                 <p style="margin-top:0;font-size:0.9rem;color:var(--text-secondary);">
-                  Procesamiento local en tu navegador (ningún dato ni token JWT sale de tu equipo). Incluye codificación <strong>UTF-16LE Base64</strong> lista para <code>powershell.exe -EncodedCommand</code> e inspector de claims/expiración JWT.
+                  Trabaja solo con datos ficticios. El inspector muestra información declarada por el JWT. <strong>No verifica su firma, procedencia ni validez.</strong> Base64 es una codificación reversible. Evita pegar credenciales, tokens reales o datos de terceros.
                 </p>
                 <div class="form-grid">
                   <div class="field-group">
@@ -1563,86 +1573,284 @@ Invoke-AtomicTest T1087.002 -TestNumbers 1
           </div>
         </section>
 
-        <!-- SECTION 20: REPORTING & PURPLE HANDOVER -->
-        <section class="guide-section" id="sec-reporting">
+        <!-- SECTION 20 -->
+        <section class="guide-section defense" id="sec-reporting">
           <div class="section-header">
             <div>
-              <span class="section-tag">Sección 20 // Entrega de Valor</span>
-              <h2>Reporting, Métricas &amp; Purple Handover</h2>
+              <span class="section-tag">Sección 20 // Resultados</span>
+              <h2>Informes y métricas del SOC</h2>
             </div>
-            <span class="badge badge-emerald">MTTD / MTTC / ATT&amp;CK</span>
+            <span class="badge badge-emerald">MTTD / MTTC</span>
           </div>
+          <p>El resumen para dirección debe explicar qué servicio se vio afectado, qué impacto se confirmó, qué sigue en duda y qué decisión se necesita. El anexo técnico permite comprobar esas conclusiones con una cronología, referencias de evidencia y criterios de cierre.</p>
 
-          <p>
-            El entregable no es el compromiso del dominio: es la <strong>mejora medible de la capacidad de detección y respuesta</strong> del cliente. Un informe Red Team se estructura en dos niveles de audiencia y culmina en una sesión colaborativa (Purple) que convierte cada hallazgo en una detección.
-          </p>
-
-          <div class="card-grid">
-            <div class="card">
-              <div class="card-header"><h4 class="card-title">Informe Ejecutivo</h4><span class="badge badge-amber">C-Level</span></div>
-              <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;">Narrativa de negocio sin jerga: escenario de amenaza emulado, riesgo sobre las Crown Jewels, impacto potencial y recomendaciones estratégicas priorizadas. Una página de resumen y el veredicto global.</p>
-            </div>
-            <div class="card">
-              <div class="card-header"><h4 class="card-title">Informe Técnico</h4><span class="badge badge-cyan">SOC / IT</span></div>
-              <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;">Línea temporal UTC de cada acción, mapeo MITRE ATT&amp;CK, evidencia (capturas, comandos sanitizados), causa raíz, pasos de reproducción y hardening concreto por hallazgo.</p>
-            </div>
-            <div class="card">
-              <div class="card-header"><h4 class="card-title">Attack Path Narrative</h4><span class="badge badge-red">Kill Chain</span></div>
-              <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;">La historia de principio a fin: acceso inicial → foothold → escalada → lateral → Crown Jewels, con los puntos exactos donde el Blue Team detectó (o no) y por qué.</p>
-            </div>
-          </div>
-
-          <h3>Métricas que importan</h3>
+          <h3 id="sub-metricas">MTTD, MTTC y tasa de detección</h3>
+          <p>Usa un reloj común en UTC. En esta guía, <strong>inicio</strong> es el primer hecho confirmado, <strong>detección</strong> es la primera alerta que después se valida como pertinente y <strong>contención</strong> es el instante en que se comprueba que el daño ha dejado de propagarse. Registra el inicio del triaje por separado. Estas son convenciones de medición locales.</p>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Métrica</th><th>Definición</th><th>Qué revela</th></tr>
-              </thead>
+              <thead><tr><th scope="col">Indicador</th><th scope="col">Cálculo</th><th scope="col">Qué debe acompañar al valor</th></tr></thead>
               <tbody>
-                <tr><td><strong>MTTD</strong></td><td>Mean Time To Detect: tiempo desde la ejecución técnica hasta la alerta en SIEM/EDR.</td><td>Visibilidad y afinado de las detecciones.</td></tr>
-                <tr><td><strong>MTTC</strong></td><td>Mean Time To Contain: tiempo hasta el triaje y la contención efectiva.</td><td>Madurez del proceso de respuesta (IR).</td></tr>
-                <tr><td><strong>Dwell Time</strong></td><td>Tiempo total que el operador permaneció sin ser expulsado del entorno.</td><td>Capacidad real de erradicación.</td></tr>
-                <tr><td><strong>Detection Rate</strong></td><td>% de TTPs ejecutados que generaron una alerta real (no solo un log).</td><td>Cobertura efectiva del heatmap ATT&amp;CK.</td></tr>
-                <tr><td><strong>Detections Created</strong></td><td>Nº de reglas Sigma/analíticas nuevas nacidas del handover.</td><td>Valor tangible y duradero del ejercicio.</td></tr>
+                <tr><td><strong>Tiempo medio de detección (MTTD)</strong></td><td>Media de detección menos inicio para casos con ambos instantes conocidos.</td><td>Tamaño de la muestra, mediana, casos abiertos y eventos sin alerta. Si el primer hecho es incierto, declara el intervalo posible.</td></tr>
+                <tr><td><strong>Tiempo medio de contención (MTTC)</strong></td><td>Media de contención menos detección para casos contenidos. Si se mide desde el inicio, publícalo como otra serie.</td><td>Evidencia de que la medida funcionó. La apertura de un ticket o una orden enviada no demuestran contención.</td></tr>
+                <tr><td><strong>Tasa de detección</strong></td><td>Casos con alerta validada dentro de la ventana ÷ casos evaluables que debían alertar × 100.</td><td>Ventana, exclusiones y duplicados. Cuenta una vez cada caso, aunque genere varias alertas.</td></tr>
+                <tr><td><strong>Calidad de la respuesta</strong></td><td>Casos con escalado correcto dentro del plazo interno ÷ casos que requerían escalado × 100.</td><td>Versión del procedimiento y volumen de casos. Si el denominador es cero, informa «sin datos».</td></tr>
               </tbody>
             </table>
           </div>
 
-          <h3 id="sub-handover">Del Hallazgo a la Detección (Purple Handover)</h3>
+          <h3 id="sub-ejemplo-soc">Ejemplo con alertas duplicadas y datos incompletos</h3>
+          <p>En cuatro casos ficticios se esperaba una alerta durante la primera hora de cada caso. El caso A produjo tres alertas de la misma causa. El caso D perdió su fuente de datos, así que se informa como fallo de visibilidad.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Caso</th><th scope="col">Inicio UTC</th><th scope="col">Primera alerta válida</th><th scope="col">Contención verificada</th><th scope="col">Resultado</th></tr></thead>
+              <tbody>
+                <tr><td><strong>A</strong></td><td>09:00</td><td>09:04</td><td>09:14</td><td>4 min para detectar y 10 para contener.</td></tr>
+                <tr><td><strong>B</strong></td><td>09:10</td><td>09:18</td><td>09:32</td><td>8 min para detectar y 14 para contener.</td></tr>
+                <tr><td><strong>C</strong></td><td>09:20</td><td>Sin alerta</td><td>Pendiente</td><td>Fallo de detección con registros disponibles.</td></tr>
+                <tr><td><strong>D</strong></td><td>09:30</td><td>Desconocida</td><td>Desconocida</td><td>Sin registros suficientes para evaluar.</td></tr>
+              </tbody>
+            </table>
+          </div>
           <div class="callout tip">
-            <span class="callout-title">Ciclo de validación colaborativa</span>
-            Por cada TTP relevante: (1) el Red Team lo reproduce de forma controlada (p. ej. con <strong>Atomic Red Team</strong>), (2) el Blue Team verifica si existe telemetría y alerta, (3) si no la hay, se construye y prueba una regla <strong>Sigma</strong> / analítica, (4) se registra la cobertura en una capa de <strong>ATT&amp;CK Navigator</strong> y en una plataforma como <strong>VECTR</strong>. El resultado es un mapa de calor antes/después.
-          </div>
-          <div class="code-card">
-            <div class="code-header">
-              <span class="code-label"><span class="code-lang">ATT&amp;CK NAVIGATOR</span> Capa JSON de cobertura (fragmento) + regla Sigma entregable</span>
-              <button class="copy-btn" type="button">Copiar</button>
-            </div>
-            <pre class="code-block"># --- Capa ATT&CK Navigator (layer.json): verde=detectado, rojo=no detectado ---
-{
-  "name": "RT Engagement 2026 - Detection Coverage",
-  "versions": { "attack": "16", "navigator": "4.9", "layer": "4.5" },
-  "domain": "enterprise-attack",
-  "techniques": [
-    { "techniqueID": "T1558.003", "color": "#e11d48", "comment": "Kerberoasting NO detectado" },
-    { "techniqueID": "T1003.006", "color": "#10b981", "comment": "DCSync detectado por 4662 - MTTD 4min" },
-    { "techniqueID": "T1550.002", "color": "#f59e0b", "comment": "PtH: log presente, sin alerta" }
-  ]
-}
-
-# --- Regla Sigma entregable (detección de Kerberoasting por volumen RC4) ---
-# title: Potential Kerberoasting via Service Ticket Requests (RC4)
-# logsource: { product: windows, service: security }
-# detection:
-#   selection: { EventID: 4769, TicketEncryptionType: '0x17' }
-#   filter:    { ServiceName|endswith: '$' }
-#   condition: selection and not filter | count() by IpAddress &gt; 10
-# level: high</pre>
+            <span class="callout-title">Cómo comunicar el resultado</span>
+            El SOC detectó <strong>2 de 3 casos evaluables (66,7 %)</strong>. Solo hubo evidencia de alerta en <strong>2 de los 4 previstos (50 %)</strong>. Entre los dos casos medidos, el MTTD fue (4 + 8) ÷ 2 = <strong>6 min</strong> y el MTTC fue (10 + 14) ÷ 2 = <strong>12 min</strong>. El caso C sigue abierto. El caso D requiere recuperar la visibilidad. Asignarles cero minutos rebajaría artificialmente las medias.
           </div>
 
+          <h3 id="sub-handover">Qué debe quedar resuelto tras la revisión conjunta</h3>
+          <p>Separa los hechos de las hipótesis. Si un registro existe pero nadie recibió el aviso, distingue un fallo de la regla de un problema en la entrega o en la guardia. Asigna cada medida a una persona responsable y fija una fecha para comprobarla. Cuenta las mejoras verificadas y las excepciones pendientes.</p>
           <div class="callout opsec">
-            <span class="callout-title">Cierre responsable</span>
-            El ejercicio no termina hasta que el <strong>cleanup</strong> está verificado con el White Team (implantes, tareas, cuentas, certificados emitidos, Shadow Credentials y reglas de reenvío revertidos) y se acuerda un <strong>retest</strong> de los hallazgos críticos. La confianza se construye dejando el entorno exactamente como se encontró.
+            <span class="callout-title">Ejemplo de hallazgo D · Visibilidad parcial en pagos</span>
+            Durante 23 minutos faltaron registros del proveedor. El impacto sobre las transacciones sigue sin determinar. El responsable de plataforma debe recuperar el intervalo o documentar la pérdida, reconciliar los totales con el proveedor y demostrar que la guardia recibe avisos de interrupción de la fuente. El responsable del servicio decide sobre el riesgo residual.
+          </div>
+          <p><a href="plantillas/respuesta.md" download>Abrir o descargar la ficha de incidente, evidencias y acciones (Markdown)</a>. Trabaja sobre una copia en el repositorio interno autorizado.</p>
+        </section>
+
+        <!-- SECTION 21 -->
+        <section class="guide-section defense" id="sec-controles">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Sección 21 // Defensa</span>
+              <h2>Controles de identidad, sistemas y nube</h2>
+            </div>
+            <span class="badge badge-emerald">CSF 2.0</span>
+          </div>
+          <p>Empieza por un servicio concreto, como la autorización de pagos. Identifica quién lo mantiene, qué identidades y proveedores necesita, qué datos procesa y qué evidencia demostraría que sus controles funcionan. Las preguntas siguientes son ejemplos de revisión interna.</p>
+          <h3 id="sub-mfa">Identidad, MFA y recuperación de cuentas</h3>
+          <p>Un segundo factor reduce riesgos, pero los códigos de un solo uso introducidos manualmente siguen siendo susceptibles al phishing. Para cuentas sensibles, prioriza autenticadores resistentes al phishing como <strong>FIDO2/WebAuthn</strong>. Revisa también el alta de un nuevo dispositivo, la pérdida del anterior y los métodos alternativos. <a href="#ref-nist-id">NIST SP 800-63B-4</a> explica las propiedades de los autenticadores.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Ámbito</th><th scope="col">Control que debe tener dueño</th><th scope="col">Evidencia útil para comprobarlo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Usuarios y acceso privilegiado</strong></td><td>Separar cuentas administrativas de las de uso diario. Limitar permisos temporales y revisar las excepciones de MFA.</td><td>Porcentaje de cuentas privilegiadas con métodos resistentes al phishing, excepciones vigentes y fecha de caducidad.</td></tr>
+                <tr><td><strong>Active Directory y certificados</strong></td><td>Asignar responsables a grupos privilegiados, autoridades de certificación y cuentas de servicio. Revisar altas, bajas y renovaciones.</td><td>Aprobaciones trazables, historial de cambios de miembros y alertas por vencimiento con destinatario confirmado.</td></tr>
+                <tr><td><strong>Equipos Windows y Linux</strong></td><td>Mantener una configuración base aprobada, actualizar sistemas y supervisar la salud de la protección de los equipos.</td><td>Inventario conciliado con la consola de gestión, equipos sin soporte, último contacto y motivo de cada excepción.</td></tr>
+                <tr><td><strong>Nube y aplicaciones SaaS</strong></td><td>Distinguir tareas del proveedor y del cliente. Centralizar auditoría de administración, identidades y cambios de permisos.</td><td>Matriz de responsabilidades por servicio, propietario de cada integración y prueba de exportación de registros.</td></tr>
+                <tr><td><strong>Contenedores y despliegues</strong></td><td>Autorizar orígenes de imágenes, separar entornos y limitar privilegios de cargas de trabajo.</td><td>Identificador de imagen desplegada, procedencia verificable, revisión aprobada y registro de despliegue.</td></tr>
+                <tr><td><strong>Datos y proveedores</strong></td><td>Limitar acceso a la finalidad contratada y acordar cómo recuperar datos al finalizar el servicio.</td><td>Revisión de permisos, contactos de emergencia y resultado de la última restauración o exportación comprobada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="sub-registros">Calidad de los registros y del SIEM</h3>
+          <p><a href="#ref-logs">Guías de referencia sobre registro de eventos y conservación de evidencias</a></p>
+          <p>El SIEM centraliza y correlaciona eventos. Para cada fuente, registra el propietario, el alcance esperado, la zona horaria, el retraso admisible y la política de conservación. Distingue la hora del suceso de la hora de recepción. Comprueba los intervalos vacíos contra una fuente independiente antes de concluir que no hubo actividad.</p>
+          <p>Por ejemplo, si el inventario contiene 100 equipos y 92 han enviado datos en el intervalo acordado, la cobertura de recepción es del 92 %. Informa por separado si entre los ocho ausentes está el servidor que autoriza pagos. Un promedio puede ocultar la pérdida de un servicio crítico.</p>
+          <h3 id="sub-attack">ATT&amp;CK Enterprise v20.1 desde la perspectiva defensiva</h3>
+          <p>Esta agrupación editorial reúne las <a href="#ref-mitre">15 tácticas oficiales</a> para revisar medidas de protección. Las preguntas son orientativas. Documenta qué evidencia respalda cada conclusión y marca como desconocido lo que no puedas observar.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Tácticas de la edición v20.1</th><th scope="col">Pregunta para el equipo defensor</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Reconnaissance · Resource Development</strong></td><td>¿Hay responsables para los avisos de suplantación de marca y las solicitudes de retirada de contenidos fraudulentos?</td></tr>
+                <tr><td><strong>Initial Access · Execution · Persistence</strong></td><td>¿Las excepciones de acceso, ejecución de aplicaciones y cambios duraderos tienen justificación y fecha de revisión?</td></tr>
+                <tr><td><strong>Privilege Escalation · Credential Access</strong></td><td>¿Qué cuentas privilegiadas siguen pendientes de revisión y quién debe autorizar sus accesos?</td></tr>
+                <tr><td><strong>Stealth · Defense Impairment</strong></td><td>¿Se supervisan la integridad de los registros, el estado de los sensores y la continuidad de los avisos por canales independientes?</td></tr>
+                <tr><td><strong>Discovery · Lateral Movement · Command and Control</strong></td><td>¿Los responsables de red pueden justificar la comunicación entre entornos y la vigencia de las excepciones?</td></tr>
+                <tr><td><strong>Collection · Exfiltration · Impact</strong></td><td>¿Se conocen los destinatarios autorizados de los datos y hay evidencia de recuperación íntegra del servicio?</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 22 -->
+        <section class="guide-section defense" id="sec-incidentes">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Sección 22 // Coordinación</span>
+              <h2>Respuesta a incidentes</h2>
+            </div>
+            <span class="badge badge-emerald">NIST SP 800-61 Rev. 3</span>
+          </div>
+          <p>Si hay indicios de un incidente real, protege primero a las personas y los servicios esenciales. Activa el procedimiento interno, asigna un responsable y conserva la información disponible. Un ejercicio en curso puede coincidir con una incidencia ajena.</p>
+          <div class="callout danger">
+            <span class="callout-title">Cuándo interrumpir un ejercicio</span>
+            Ante una degradación inesperada, exposición de datos reales o actividad sin atribuir, pausa la actividad relacionada y avisa al equipo de control y al responsable de incidentes. Confirma la recepción por un canal de confianza. Mantén abierta la investigación hasta que haya evidencia suficiente para decidir.
+          </div>
+          <h3 id="sub-triaje">Triaje, impacto y escalado</h3>
+          <p>El siguiente reparto ilustra las seis funciones del <a href="#ref-nist-ir">CSF 2.0</a>. Varias pueden ocurrir a la vez. Aclara quién sustituye a cada responsable y cómo contactar con él si el canal habitual falla.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Función</th><th scope="col">Quién coordina</th><th scope="col">Qué decisión debe quedar documentada</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Gobernar</strong></td><td>Dirección y responsable de incidentes</td><td>Quién puede declarar la crisis, autorizar medidas que interrumpan el servicio y aprobar comunicaciones externas.</td></tr>
+                <tr><td><strong>Identificar</strong></td><td>Responsable de servicio</td><td>Qué personas, datos, procesos y proveedores podrían estar afectados. Qué depende de ellos y cuánto tiempo admite el negocio la interrupción.</td></tr>
+                <tr><td><strong>Proteger</strong></td><td>Plataforma e identidad</td><td>Qué alternativa de continuidad está disponible y cómo se garantiza el acceso del equipo de recuperación.</td></tr>
+                <tr><td><strong>Detectar</strong></td><td>SOC</td><td>Cuándo se observó el primer indicio, qué fuentes lo confirman, cuáles faltan y qué hechos siguen pendientes.</td></tr>
+                <tr><td><strong>Responder</strong></td><td>Coordinación de incidentes</td><td>Qué medida se autoriza, impacto previsto, responsable, criterio de reversión y hora de revisión. Activar en paralelo la evaluación legal.</td></tr>
+                <tr><td><strong>Recuperar</strong></td><td>Operaciones y negocio</td><td>Qué comprobaciones de integridad y servicio permiten reabrir, quién acepta el riesgo residual y qué seguimiento queda activo.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="sub-prioridad">Cómo decidir la prioridad</h3>
+          <p><strong>Prioridad inmediata.</strong> Si hay riesgo para las personas, pérdida de integridad en pagos o interrupción sin alternativa, activa la coordinación de crisis y continuidad. Limita los cambios a los autorizados por los responsables del servicio.</p>
+          <p><strong>Impacto acotado.</strong> Si el servicio funciona con una alternativa comprobada, asigna responsable, fecha de reevaluación y un umbral de escalado, como el agotamiento de la capacidad alternativa. Si faltan datos, registra la incertidumbre y fija quién la resolverá. Esta prioridad interna es independiente de la <a href="#sec-notificaciones">clasificación regulatoria</a>.</p>
+          <h3 id="sub-comunicacion">Parte interno de situación</h3>
+          <div class="callout tip">
+            <span class="callout-title">Ejemplo ficticio · 09:35 UTC · Incidente INC-07</span>
+            Desde las 09:12 faltan confirmaciones del proveedor de pagos. La recepción de solicitudes sigue operativa. Aún desconocemos cuántas órdenes se han liquidado. Operaciones está conciliando los identificadores con el proveedor. Evitad reenviar órdenes pendientes hasta confirmar su estado. Próxima actualización a las 10:00 UTC por el canal de continuidad.
+          </div>
+          <p>Actualiza el parte cuando cambie el impacto o venza el plazo anunciado. Conserva cada versión y distingue el estado del servicio del estado de la investigación. Remite información personal o confidencial únicamente a destinatarios autorizados.</p>
+        </section>
+
+        <!-- SECTION 23 -->
+        <section class="guide-section defense" id="sec-notificaciones">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Sección 23 // Unión Europea y España</span>
+              <h2>Notificaciones de incidentes y brechas de datos</h2>
+            </div>
+            <span class="badge badge-emerald">RGPD / DORA</span>
+          </div>
+          <p>Evalúa por separado la existencia de una brecha de datos personales y la gravedad de un incidente tecnológico para una entidad financiera. Un mismo hecho puede activar ambos procesos. Documenta cuándo se conoció cada circunstancia, quién decidió y a qué autoridad corresponde cada comunicación.</p>
+          <h3 id="sub-rgpd">RGPD · Brechas de datos personales</h3>
+          <p>La destrucción, pérdida o alteración de datos personales también puede constituir una brecha, incluso sin divulgación. Según los <a href="#ref-rgpd">arts. 33 y 34 del RGPD</a>, el encargado informa al responsable sin dilación indebida desde que tiene constancia. El responsable documenta todas las brechas, sus efectos y las medidas adoptadas.</p>
+          <ul>
+            <li><strong>Autoridad de control.</strong> Salvo que sea improbable que haya riesgo para los derechos y libertades de las personas, el responsable notifica sin dilación indebida y, de ser posible, dentro de las 72 horas desde que tiene constancia de la brecha. Si se supera el plazo, explica los motivos. La información puede completarse por fases sin dilación indebida.</li>
+            <li><strong>Personas afectadas.</strong> Si es probable un alto riesgo, comunícalo sin dilación indebida en lenguaje claro, atendiendo a las excepciones del art. 34.3. Incluye un contacto, consecuencias probables y medidas de protección. Consulta la <a href="#ref-aepd">orientación de la AEPD</a>.</li>
+            <li><strong>Expediente.</strong> Registra naturaleza de la brecha, categorías y cifras aproximadas de personas y registros cuando sea posible, contacto de privacidad, consecuencias y medidas. Conserva la justificación si se descarta notificar.</li>
+          </ul>
+          <h3 id="sub-dora-plazos">DORA · Incidentes graves relacionados con las TIC</h3>
+          <p>Para entidades sujetas a DORA, clasifica el incidente con el <a href="#ref-clasificacion">Reglamento Delegado 2024/1772</a>. Examina los servicios esenciales afectados, los umbrales del art. 9 y la posible agregación de incidentes recurrentes conforme al art. 8. Registra usuarios y transacciones afectados, duración, extensión geográfica, impacto económico, reputación y pérdida de datos.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Comunicación</th><th scope="col">Plazo general para incidentes graves</th><th scope="col">Punto de partida</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Notificación inicial</strong></td><td>Lo antes posible. Como máximo, 4 horas desde la clasificación como grave y 24 horas desde el conocimiento del incidente.</td><td>Registra ambas horas. Si la clasificación como grave llega después de las primeras 24 horas, se aplica el plazo de 4 horas desde esa clasificación.</td></tr>
+                <tr><td><strong>Informe intermedio</strong></td><td>Como máximo, 72 horas, incluso sin cambios. Actualiza sin dilación indebida ante cambios pertinentes y al recuperarse la actividad habitual.</td><td>Presentación de la notificación inicial.</td></tr>
+                <tr><td><strong>Informe final</strong></td><td>Como máximo, un mes. Incluye las causas y medidas adoptadas.</td><td>Presentación del informe intermedio o de su última actualización, cuando proceda.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Verifica los supuestos particulares, incluidos festivos y excepciones por tipo de entidad, en el <a href="#ref-plazos">art. 5 del Reglamento Delegado 2025/301</a>. Usa el canal de la autoridad competente y los <a href="#ref-plantillas">formularios 2025/302</a>. Conserva el justificante de cada envío y revisa las comunicaciones a clientes que procedan.</p>
+          <div class="callout opsec">
+            <span class="callout-title">Ejemplo de dos plazos distintos · Horas UTC</span>
+            El lunes a las 08:00 la entidad conoce el incidente y a las 10:00 lo clasifica como grave. El límite general inicial de DORA es el lunes a las 14:00. Si presenta el aviso a las 11:00, el intermedio vence el jueves a las 11:00. Si el responsable tuvo constancia de una brecha personal notificable el lunes a las 09:00, las 72 horas del RGPD se cumplen el jueves a las 09:00. En ambos procesos procede actuar cuanto antes.
+          </div>
+          <p>Estos plazos se refieren a incidentes reales. Los hallazgos de una evaluación tienen su propio proceso de comunicación. Confirma con cumplimiento y protección de datos los requisitos sectoriales, nacionales y contractuales para el caso concreto.</p>
+        </section>
+
+        <!-- SECTION 24 -->
+        <section class="guide-section defense" id="sec-evidencias">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Sección 24 // Gestión de la información</span>
+              <h2>Custodia de evidencias y privacidad</h2>
+            </div>
+            <span class="badge badge-emerald">Minimización</span>
+          </div>
+          <p>Recoge solo la información necesaria para responder a una pregunta concreta. Para saber si falta un intervalo de registros suele bastar con sus marcas de tiempo, el identificador de la fuente y el recuento. Evita adjuntar el contenido de transacciones o fichas de clientes.</p>
+          <h3 id="sub-custodia">Cadena de custodia y trazabilidad</h3>
+          <p>Adapta el procedimiento a la finalidad de la investigación y a las políticas de la entidad. Consulta las recomendaciones del <a href="#ref-logs">NIST IR 8387</a>.</p>
+          <ol>
+            <li><strong>Delimita la finalidad.</strong> Registra el motivo, quién autoriza la recogida y quién puede consultar cada tipo de dato. Coordina con privacidad y asesoría jurídica cualquier necesidad de preservación especial.</li>
+            <li><strong>Identifica el original.</strong> Asigna un código, anota origen, responsable, método de obtención, fecha y hora con zona, formato y desviaciones del reloj. Conserva los valores temporales originales junto con su conversión a UTC.</li>
+            <li><strong>Protege la integridad.</strong> Almacena el original cifrado con acceso restringido y registra su huella SHA-256 en un registro protegido. Comprueba la huella al transferirlo. Una coincidencia indica igualdad de contenido respecto de la referencia, sin acreditar por sí sola el origen.</li>
+            <li><strong>Trabaja sobre una copia.</strong> Asigna otro identificador a cada derivado. Documenta filtros, campos ocultos y relación con el original. Registra emisor, receptor, fecha, finalidad y verificaciones de cada entrega.</li>
+            <li><strong>Revisa la conservación.</strong> Define fecha de revisión, responsable y motivo. Antes de eliminar, comprueba si hay obligaciones de preservación vigentes. Registra la decisión y el tratamiento de copias, exportaciones y respaldos.</li>
+          </ol>
+          <h3 id="sub-evidencia">Ejemplo de registro de evidencia</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Referencia ficticia</th><th scope="col">Contenido y vínculo</th><th scope="col">Acceso y seguimiento</th></tr></thead>
+              <tbody>
+                <tr><td><strong>INC-07 / EV-01</strong></td><td>Recuento por minuto de confirmaciones de pagos entre 09:00 y 10:00 UTC. Fuente y huella completas en el expediente restringido.</td><td>Custodia de operaciones. El equipo de privacidad revisará la conservación al cerrar la investigación.</td></tr>
+                <tr><td><strong>INC-07 / EV-02</strong></td><td>Gráfico agregado derivado de EV-01. Se omiten identificadores personales y se documentan los intervalos vacíos.</td><td>Copia para dirección. Revisar metadatos, adjuntos y permisos antes de distribuir.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="sub-privacidad">Qué se almacena en esta página</h3>
+          <p>La guía guarda en <code>localStorage</code> el tema, las casillas de progreso y las variables de ejemplo. La aplicación excluye <code>PASS</code> y <code>HASH</code> de las preferencias y los sustituye por marcadores. Al leer una configuración anterior válida, intenta retirar esos campos en ese navegador y origen. Otros perfiles, copias, capturas y portapapeles quedan fuera de ese cambio.</p>
+          <p>Si ya introdujiste un secreto real, avisa al responsable de seguridad y aplica el procedimiento de revocación o rotación. Evita usar esta página para casos reales. El inspector JWT solo presenta datos sin verificar. La fecha declarada por un token no demuestra su validez. Consulta <a href="#ref-privacidad">OWASP e IETF</a>.</p>
+        </section>
+
+        <!-- SECTION 25 -->
+        <section class="guide-section defense" id="sec-recuperacion">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Sección 25 // Resiliencia</span>
+              <h2>Recuperación y continuidad del servicio</h2>
+            </div>
+            <span class="badge badge-emerald">RTO / RPO</span>
+          </div>
+          <p>Acuerda con negocio qué servicio mínimo se debe recuperar, con qué datos y en cuánto tiempo. Ordena las dependencias, incluidas identidad, comunicaciones, claves, proveedores y capacidad de atención manual. Identifica qué alternativa sigue disponible si falla el canal principal.</p>
+          <h3 id="sub-rto">RTO y RPO en una interrupción de pagos</h3>
+          <p>El <a href="#ref-rto">RTO</a> expresa el tiempo objetivo de recuperación. El <a href="#ref-rpo">RPO</a> fija el punto en el tiempo al que deben recuperarse los datos. En este ejemplo, negocio mide desde el corte hasta la aceptación del servicio mínimo y expresa el RPO como antigüedad máxima admisible de los datos.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Objetivo ficticio</th><th scope="col">Resultado medido</th><th scope="col">Decisión</th></tr></thead>
+              <tbody>
+                <tr><td><strong>RTO de 60 minutos</strong></td><td>Interrupción a las 09:12 UTC. Negocio acepta el servicio mínimo a las 10:04 UTC. Han pasado 52 minutos.</td><td>Cumplido con 8 minutos de margen. Documentar las funciones aún pendientes.</td></tr>
+                <tr><td><strong>RPO de 5 minutos</strong></td><td>El último estado íntegro comprobado corresponde a las 09:03 UTC, 9 minutos antes del corte.</td><td>Incumplido por 4 minutos. Conciliar las operaciones del intervalo completo de 9 minutos antes de dar los datos por correctos.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="sub-restauracion">Restauración, conciliación y vuelta al servicio</h3>
+          <ol>
+            <li><strong>Preparar.</strong> Mantén copias cifradas y aisladas, con acceso independiente y pruebas periódicas de restauración. Comprueba que las claves y los responsables estén disponibles cuando falle el entorno principal. Véase la <a href="#ref-cisa">guía de CISA y MS-ISAC</a>.</li>
+            <li><strong>Restaurar.</strong> Elige una copia de integridad conocida. En un entorno separado, verifica versiones, dependencias, permisos, registros y controles de protección antes de reconectar.</li>
+            <li><strong>Conciliar.</strong> Compara identificadores, cantidades y estados con una fuente independiente. Separa duplicados y operaciones pendientes para revisión. Documenta quién resuelve las discrepancias.</li>
+            <li><strong>Reabrir.</strong> Obtén la aceptación de negocio y seguridad para cada función. Si reaparecen diferencias en los saldos, aplica el plan de reversión acordado y conserva la alternativa de continuidad.</li>
+            <li><strong>Confirmar.</strong> Asigna una guardia para el periodo de observación y establece cuándo se considera estable el servicio. Notifica la recuperación a los destinatarios pertinentes y documenta riesgos pendientes.</li>
+          </ol>
+          <h3 id="sub-cierre">Cierre y seguimiento de acciones correctivas</h3>
+          <p>Cierra cada acción con una prueba de eficacia, fecha y persona que la valida. Si se acepta riesgo residual, registra la decisión, su vigencia y las condiciones para revisarla. En una TLPT sujeta a DORA, distingue el informe interno de los informes de los equipos, la síntesis para la autoridad y el plan de corrección exigidos por el <a href="#ref-tlpt">Reglamento Delegado 2025/1190</a>.</p>
+          <div class="callout tip">
+            <span class="callout-title">Decisión del caso INC-07</span>
+            Se autoriza la consulta de pagos ya conciliados. Las órdenes dudosas siguen en revisión hasta cuadrar los totales con el proveedor. Operaciones documentará las diferencias. Continuidad comprobará que la próxima recuperación respeta los dos objetivos.
+          </div>
+        </section>
+
+        <!-- SECTION 26 -->
+        <section class="guide-section defense" id="sec-fuentes">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Sección 26 // Criterios de lectura</span>
+              <h2>Fuentes y versiones</h2>
+            </div>
+            <span class="badge badge-emerald">14 dic 2026</span>
+          </div>
+          <p>Revisión documental del <time datetime="2026-12-14">14 de diciembre de 2026</time>. Los textos legales fijan obligaciones para las entidades a las que se aplican. Las guías técnicas orientan decisiones. Las métricas, responsabilidades y cifras de los casos son ejemplos editoriales.</p>
+          <h3 id="sub-ue">Normativa europea y supervisión financiera</h3>
+          <ul>
+            <li id="ref-dora"><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022R2554">Reglamento (UE) 2022/2554, DORA</a>. Los arts. 17 a 20 tratan los incidentes y los arts. 24 a 27, las pruebas de resiliencia.</li>
+            <li id="ref-tlpt"><a href="https://eur-lex.europa.eu/eli/reg_del/2025/1190/oj/spa">Reglamento Delegado (UE) 2025/1190</a>. Identificación de entidades, responsabilidades, supervisión y cierre de las TLPT.</li>
+            <li id="ref-tiber"><a href="https://www.ecb.europa.eu/press/intro/news/html/ecb.mipnews250211.en.html">BCE · Actualización de TIBER-EU</a> y <a id="ref-es" href="https://www.bde.es/wbe/es/punto-informacion/contenidos/normativa-guias-recomendaciones/tiber-es/">Banco de España · TIBER-ES</a>. Marco europeo e implementación española.</li>
+            <li id="ref-cbest"><a href="https://www.bankofengland.co.uk/-/media/boe/files/financial-stability/financial-sector-continuity/cbest-implementation-guide.pdf">Bank of England · Guía CBEST (PDF)</a>. Referencia para el Reino Unido.</li>
+            <li id="ref-clasificacion"><a href="https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj/spa">Reglamento Delegado (UE) 2024/1772</a>. Criterios de clasificación, recurrencia y umbrales de importancia relativa.</li>
+            <li id="ref-plazos"><a href="https://eur-lex.europa.eu/eli/reg_del/2025/301/oj/spa">Reglamento Delegado (UE) 2025/301</a> y <a id="ref-plantillas" href="https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj/spa">Reglamento de Ejecución (UE) 2025/302</a>. Plazos, contenido, modelos y procedimiento de comunicación.</li>
+            <li id="ref-rgpd"><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679">RGPD</a>. Arts. 4.12, 5 y 32 a 34 sobre brechas, minimización y seguridad. La <a id="ref-aepd" href="https://www.aepd.es/preguntas-frecuentes/2-rgpd/11-brechas-de-datos-personales/FAQ-0233-a-quien-hay-que-notificar-las-brechas-de-datos-personales">AEPD explica a quién notificar una brecha</a>.</li>
+          </ul>
+          <h3 id="sub-tecnica">Defensa, identidad y continuidad</h3>
+          <ul>
+            <li id="ref-mitre">MITRE ATT&amp;CK® · <a href="https://attack.mitre.org/resources/versions/">Historial de versiones</a>, <a href="https://attack.mitre.org/tactics/enterprise/">tácticas Enterprise</a>, <a href="https://attack.mitre.org/detectionstrategies/">estrategias de detección</a> y <a href="https://attack.mitre.org/mitigations/enterprise/">mitigaciones</a>. La <a href="#sec-mitre">matriz interactiva</a> sigue la edición v20.1.</li>
+            <li id="ref-nist-ir"><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a> y <a href="https://csrc.nist.gov/glossary/term/csf_function">funciones del CSF 2.0</a>. Respuesta a incidentes dentro de la gestión de riesgos.</li>
+            <li id="ref-nist-id"><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B-4</a>. Autenticación y gestión de autenticadores.</li>
+            <li id="ref-logs"><a href="https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection">ACSC y organismos colaboradores · Registro de eventos</a> y <a href="https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8387.pdf">NIST IR 8387 (PDF)</a> sobre preservación de evidencias digitales.</li>
+            <li id="ref-privacidad"><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html">OWASP · Almacenamiento en el navegador</a> e <a href="https://datatracker.ietf.org/doc/html/rfc8725">IETF · RFC 8725</a> sobre validación de JWT.</li>
+            <li id="ref-cisa"><a href="https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf">CISA y MS-ISAC · Guía de recuperación ante ransomware (PDF)</a>. Definiciones de <a id="ref-rto" href="https://csrc.nist.gov/glossary/term/rto">RTO</a> y <a id="ref-rpo" href="https://csrc.nist.gov/glossary/term/recovery_point_objective">RPO</a> del NIST.</li>
+          </ul>
+          <div class="callout opsec">
+            <span class="callout-title">Alcance de la revisión</span>
+            Se han revisado los fundamentos, las referencias normativas, la privacidad, las métricas y los capítulos defensivos. Los comandos, herramientas y estimaciones de ruido del material técnico original quedan fuera de esta verificación. Comprueba la versión de cada referencia y la aplicabilidad de las normas antes de tomar decisiones.
           </div>
         </section>
 
@@ -1668,7 +1876,7 @@ Invoke-AtomicTest T1087.002 -TestNumbers 1
         <button class="icon-btn" id="closeSearchBtn" type="button">ESC</button>
       </div>
       <div class="modal-body">
-        <input type="text" class="filter-input" id="globalSearchInput" style="width:100%;" placeholder="Busca táctica MITRE, herramienta, puerto, hashcat mode o playbook..." />
+        <input type="text" class="filter-input" id="globalSearchInput" style="width:100%;" aria-label="Buscar en la guía" placeholder="Busca una sección, DORA, RPO, métricas…" />
         <div class="search-results" id="globalSearchResults"></div>
       </div>
     </div>
@@ -1683,15 +1891,13 @@ Invoke-AtomicTest T1087.002 -TestNumbers 1
       </div>
       <div class="modal-body">
         <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0;">
-          Los valores que configures aquí se guardan localmente en tu navegador (<code>localStorage</code>) y sustituyen en tiempo real a los marcadores en todos los comandos de la guía.
+          Usa solo datos ficticios. Estos campos se guardan en el navegador (<code>localStorage</code>) y pueden aparecer en el portapapeles. <strong>PASS y HASH son marcadores fijos.</strong> No introduzcas secretos en ningún campo.
         </p>
         <div class="form-grid">
           <div class="field-group"><label for="var_TARGET_IP">TARGET_IP</label><input id="var_TARGET_IP" type="text" /></div>
           <div class="field-group"><label for="var_DC_IP">DC_IP</label><input id="var_DC_IP" type="text" /></div>
           <div class="field-group"><label for="var_DOMAIN">DOMAIN</label><input id="var_DOMAIN" type="text" /></div>
           <div class="field-group"><label for="var_USER">USER</label><input id="var_USER" type="text" /></div>
-          <div class="field-group"><label for="var_PASS">PASS</label><input id="var_PASS" type="text" /></div>
-          <div class="field-group"><label for="var_HASH">NT HASH</label><input id="var_HASH" type="text" /></div>
           <div class="field-group"><label for="var_LHOST">LHOST (Operador)</label><input id="var_LHOST" type="text" /></div>
           <div class="field-group"><label for="var_LPORT">LPORT</label><input id="var_LPORT" type="text" /></div>
         </div>

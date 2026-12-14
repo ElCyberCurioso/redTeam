@@ -10,26 +10,40 @@
     DC_IP: "10.10.10.10",
     DOMAIN: "corp.local",
     USER: "j.doe",
-    PASS: "P@ssw0rd123",
-    HASH: "31d6cfe0d16ae931b73c59d7e0c089c0",
+    PASS: "[CONTRASEÑA_OMITIDA]",
+    HASH: "[HASH_OMITIDO]",
     LHOST: "10.10.14.5",
     LPORT: "8443"
   };
 
+  // Solo las preferencias no secretas pueden leerse del almacenamiento.
+  const preferenceKeys = ["TARGET_IP", "DC_IP", "DOMAIN", "USER", "LHOST", "LPORT"];
   let fieldVars = loadVars();
+
+  function preferences(vars) {
+    return Object.fromEntries(preferenceKeys.map((key) => [
+      key, typeof vars[key] === "string" ? vars[key] : DEFAULT_VARS[key]
+    ]));
+  }
 
   function loadVars() {
     try {
       const saved = JSON.parse(localStorage.getItem("rt_field_vars") || "null");
-      return saved ? { ...DEFAULT_VARS, ...saved } : { ...DEFAULT_VARS };
+      if (!saved || typeof saved !== "object") return { ...DEFAULT_VARS };
+      const clean = preferences(saved);
+      if ("PASS" in saved || "HASH" in saved) {
+        localStorage.setItem("rt_field_vars", JSON.stringify(clean));
+      }
+      return { ...DEFAULT_VARS, ...clean };
     } catch {
       return { ...DEFAULT_VARS };
     }
   }
 
   function saveVars(vars) {
-    fieldVars = { ...vars };
-    localStorage.setItem("rt_field_vars", JSON.stringify(fieldVars));
+    const clean = preferences(vars);
+    fieldVars = { ...DEFAULT_VARS, ...clean };
+    localStorage.setItem("rt_field_vars", JSON.stringify(clean));
     renderAllCodeTemplates();
     renderToolArsenal();
     updateTransferGenerator();
@@ -166,7 +180,7 @@
   const resetVarsBtn = document.getElementById("resetVarsBtn");
 
   function syncVarsInputs() {
-    Object.keys(DEFAULT_VARS).forEach((k) => {
+    preferenceKeys.forEach((k) => {
       const el = document.getElementById(`var_${k}`);
       if (el) el.value = fieldVars[k] || "";
     });
@@ -184,7 +198,7 @@
   if (applyVarsBtn && varsModal) {
     applyVarsBtn.addEventListener("click", () => {
       const updated = {};
-      Object.keys(DEFAULT_VARS).forEach((k) => {
+      preferenceKeys.forEach((k) => {
         const el = document.getElementById(`var_${k}`);
         updated[k] = el ? el.value.trim() : DEFAULT_VARS[k];
       });
@@ -242,57 +256,71 @@
   function renderMitreMatrix() {
     const grid = document.getElementById("mitreGrid");
     const detail = document.getElementById("mitreDetail");
-    if (!grid || !detail || !window.RT_DATA) return;
+    const tactics = window.RT_DATA?.mitreTactics;
+    if (!grid || !detail || !tactics?.length) return;
 
-    grid.innerHTML = "";
-    window.RT_DATA.mitreTactics.forEach((tac, idx) => {
-      const card = document.createElement("div");
-      card.className = "mitre-card" + (idx === 0 ? " selected" : "");
+    const cards = tactics.map((tactic, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.id = "mitre-" + tactic.id;
+      card.className = "mitre-card";
+      card.setAttribute("aria-controls", detail.id);
       card.innerHTML = `
-        <div class="mitre-id">${tac.id}</div>
-        <div class="mitre-name">${tac.name}</div>
-        <div style="font-size:0.8rem;color:var(--text-secondary)">${tac.es}</div>
-      `;
-      card.addEventListener("click", () => {
-        grid.querySelectorAll(".mitre-card").forEach((c) => c.classList.remove("selected"));
-        card.classList.add("selected");
-        showMitreDetail(tac);
-      });
-      grid.appendChild(card);
+        <span class="mitre-id">${tactic.id}</span>
+        <span class="mitre-name" lang="en">${escapeHtml(tactic.name)}</span>
+        <span class="mitre-es">${escapeHtml(tactic.es)}</span>`;
+      card.addEventListener("click", () => select(index));
+      return card;
     });
+    grid.replaceChildren(...cards);
 
-    showMitreDetail(window.RT_DATA.mitreTactics[0]);
-  }
+    function select(index, focus = true) {
+      cards.forEach((card, i) => {
+        card.classList.toggle("selected", index === i);
+        card.setAttribute("aria-pressed", String(index === i));
+      });
+      const tactic = tactics[index];
+      const list = (items) => items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+      const ref = (path, id) => `<a href="https://attack.mitre.org/${path}/${id}/" aria-label="Consultar ${id} en MITRE ATT&amp;CK">${id}</a>`;
+      const controls = tactic.controls.map((id) => ref("mitigations", id)).join(" · ");
+      detail.innerHTML = `
+        <div class="mitre-heading">
+          <h3 id="mitreTitle">${escapeHtml(tactic.es)} <span lang="en">${escapeHtml(tactic.name)}</span></h3>
+          ${ref("tactics", tactic.id)}
+        </div>
+        <p><strong>Ejemplo</strong> · ${escapeHtml(tactic.technique)}</p>
+        <p><strong>Fuentes de datos</strong> · ${escapeHtml(tactic.sources)}</p>
+        <div class="mitre-measures">
+          <div>
+            <h4>Detección</h4>
+            <ul>${list(tactic.detection)}</ul>
+            <p>Estrategia de MITRE · ${ref("detectionstrategies", tactic.strategy)}</p>
+          </div>
+          <div>
+            <h4>Mitigación</h4>
+            <ul>${list(tactic.mitigation)}</ul>
+            <p>${controls ? "Controles de MITRE · " + controls : "MITRE no asigna una mitigación preventiva específica a T1069. Estas medidas reducen la exposición."}</p>
+          </div>
+        </div>
+        <div class="mitre-nav">
+          <button type="button" class="icon-btn" data-step="-1" aria-label="Táctica anterior">← Anterior</button>
+          <button type="button" class="icon-btn" data-grid>Ver matriz</button>
+          <button type="button" class="icon-btn" data-step="1" aria-label="Táctica siguiente">Siguiente →</button>
+        </div>`;
+      detail.querySelectorAll("[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => select((index + Number(btn.dataset.step) + cards.length) % cards.length));
+      });
+      detail.querySelector("[data-grid]").addEventListener("click", () => {
+        cards[index].focus({ preventScroll: true });
+        cards[index].scrollIntoView({ block: "center" });
+      });
+      if (focus) {
+        detail.focus({ preventScroll: true });
+        detail.scrollIntoView({ block: "start" });
+      }
+    }
 
-  function showMitreDetail(tac) {
-    const detail = document.getElementById("mitreDetail");
-    if (!detail) return;
-    detail.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <div>
-          <span class="badge badge-cyan">${tac.id}</span>
-          <strong style="font-size:1.08rem;margin-left:8px;">${tac.name} — ${tac.es}</strong>
-        </div>
-      </div>
-      <p style="margin:6px 0 12px;color:var(--text-secondary);">${tac.objective}</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
-        <div>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-red);margin-bottom:6px;">TÉCNICAS CLAVE</div>
-          <ul style="margin:0;padding-left:18px;font-size:0.86rem;color:var(--text-primary);">
-            ${tac.techniques.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
-          </ul>
-        </div>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-emerald);margin-bottom:6px;">DETECCIÓN & TELEMETRÍA (BLUE TEAM)</div>
-          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">${escapeHtml(tac.detection)}</p>
-        </div>
-      </div>
-      ${tac.opsec ? `
-      <div class="mitre-opsec">
-        <span class="mitre-opsec-tag">⚠ Consideración OPSEC del operador</span>
-        ${escapeHtml(tac.opsec)}
-      </div>` : ""}
-    `;
+    select(0, false);
   }
 
   /* ------------------------------------------------------------------------
@@ -609,13 +637,12 @@
     let timing = "";
     if (payload.exp) {
       const expDate = new Date(payload.exp * 1000);
-      const expired = Date.now() > expDate.getTime();
-      timing += `\n[exp] ${expDate.toISOString()} (${expired ? "EXPIRADO" : "VIGENTE"})`;
+      timing += `\n[exp] ${expDate.toISOString()} (fecha declarada, sin verificar)`;
     }
     if (payload.iat) {
       timing += `\n[iat] ${new Date(payload.iat * 1000).toISOString()}`;
     }
-    return `=== HEADER ===\n${JSON.stringify(header, null, 2)}\n\n=== PAYLOAD ===\n${JSON.stringify(payload, null, 2)}${timing ? "\n\n=== TIMESTAMPS ===" + timing : ""}`;
+    return `DATOS SIN VERIFICAR\n=== HEADER ===\n${JSON.stringify(header, null, 2)}\n\n=== PAYLOAD ===\n${JSON.stringify(payload, null, 2)}${timing ? "\n\n=== TIMESTAMPS ===" + timing : ""}`;
   }
 
   function runEncoder() {
@@ -724,11 +751,11 @@
         targetId: sec.id
       });
     });
-    document.querySelectorAll("h3[id]").forEach((h3) => {
+    document.querySelectorAll("h3[id]:not(#mitreTitle)").forEach((h3) => {
       items.push({
         type: "Subsección",
         title: h3.textContent.trim(),
-        desc: "Ir directamente a este playbook técnico",
+        desc: h3.closest("section")?.querySelector("h2")?.textContent || "Ir a la subsección",
         targetId: h3.id
       });
     });
@@ -737,8 +764,9 @@
         items.push({
           type: "MITRE",
           title: `${m.id} — ${m.name} (${m.es})`,
-          desc: m.techniques.join(" · "),
-          targetId: "sec-mitre"
+          desc: [m.technique, m.strategy, ...m.controls].join(" · "),
+          keywords: [m.sources, ...m.detection, ...m.mitigation].join(" "),
+          targetId: "mitre-" + m.id
         });
       });
       window.RT_DATA.tools.forEach((t) => {
@@ -794,10 +822,11 @@
           (it) =>
             it.title.toLowerCase().includes(query) ||
             it.desc.toLowerCase().includes(query) ||
-            it.type.toLowerCase().includes(query)
+            it.type.toLowerCase().includes(query) ||
+            it.keywords?.toLowerCase().includes(query)
         )
       : searchIndex.slice(0, 10)
-    ).slice(0, 14);
+    ).slice(0, 20);
 
     if (!matches.length) {
       globalSearchResults.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Sin resultados para "${escapeHtml(q)}".</p>`;
@@ -807,7 +836,7 @@
     globalSearchResults.innerHTML = matches
       .map(
         (m) => `
-      <div class="search-result-item" data-jump="${escapeHtml(m.targetId)}">
+      <div class="search-result-item" data-jump="${escapeHtml(m.targetId)}" ${m.type === "MITRE" ? 'role="button" tabindex="0"' : ""}>
         <div style="min-width:0;">
           <div style="font-weight:600;font-size:0.92rem;color:var(--text-primary);">${escapeHtml(m.title)}</div>
           <div style="font-size:0.78rem;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.desc)}</div>
@@ -825,11 +854,21 @@
     globalSearchInput.addEventListener("input", (e) => renderSearchResults(e.target.value));
   }
   if (globalSearchResults) {
+    globalSearchResults.addEventListener("keydown", (e) => {
+      if (e.target.matches('[data-jump^="mitre-"]') && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
     globalSearchResults.addEventListener("click", (e) => {
       const item = e.target.closest("[data-jump]");
       if (!item) return;
       const target = document.getElementById(item.dataset.jump);
       closeSearch();
+      if (target?.classList.contains("mitre-card")) {
+        target.click();
+        return;
+      }
       if (target) {
         target.scrollIntoView({ behavior: "smooth" });
         target.classList.remove("highlight-flash");

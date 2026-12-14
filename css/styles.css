@@ -412,6 +412,7 @@ code {
 }
 
 .hero h1 {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.6vw, 2.85rem);
   line-height: 1.15;
@@ -469,7 +470,7 @@ code {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 .stat-card {
@@ -486,7 +487,7 @@ code {
 }
 .stat-label {
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
 }
 
@@ -544,7 +545,7 @@ h4 {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 16px;
   margin-bottom: 22px;
 }
@@ -850,42 +851,125 @@ td strong {
   color: var(--accent-red);
 }
 
-/* MITRE ATT&CK Interactive Grid */
+/* MITRE ATT&CK Enterprise */
+#sec-mitre {
+  container-type: inline-size;
+}
 .mitre-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
-  margin: 16px 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
 }
 .mitre-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 13px 15px;
+  padding: 12px;
   cursor: pointer;
-  transition: all 0.18s;
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 .mitre-card:hover, .mitre-card.selected {
   border-color: var(--accent-cyan);
-  background: var(--bg-tertiary);
+  background: var(--accent-cyan-soft);
+}
+.mitre-card.selected .mitre-id::after {
+  content: " ✓";
+}
+.mitre-card:focus-visible, .mitre-detail-box:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
 }
 .mitre-id {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font: 0.76rem var(--font-mono);
   color: var(--accent-cyan);
 }
 .mitre-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.96rem;
-  margin: 3px 0 6px;
+  font: 700 0.96rem var(--font-display);
+  margin: 6px 0 4px;
+}
+.mitre-es {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }
 .mitre-detail-box {
-  background: var(--bg-tertiary);
+  background: var(--bg-secondary);
   border: 1px solid var(--accent-cyan);
   border-radius: var(--radius-md);
-  padding: 16px 20px;
-  margin: 14px 0 24px;
+  padding: clamp(12px, 2vw, 22px);
+  margin-bottom: 20px;
+}
+.mitre-heading, .mitre-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.mitre-heading h3 {
+  flex-wrap: wrap;
+  margin: 0;
+  line-height: 1.3;
+}
+.mitre-heading span, .mitre-detail-box p {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.mitre-detail-box p {
+  margin: 8px 0;
+}
+.mitre-detail-box a {
+  font: 0.84rem var(--font-mono);
+}
+.mitre-measures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.mitre-measures > div {
+  padding: 14px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border-top: 3px solid var(--accent-cyan);
+  display: flex;
+  flex-direction: column;
+}
+.mitre-measures > div + div {
+  border-color: var(--accent-emerald);
+}
+.mitre-measures h4 {
+  margin: 0;
+}
+.mitre-measures ul {
+  padding-left: 1.2em;
+  font-size: 0.91rem;
+  margin: 10px 0;
+}
+.mitre-measures li + li {
+  margin-top: 8px;
+}
+.mitre-measures p {
+  margin: auto 0 0;
+  font-size: 0.83rem;
+}
+@container (max-width: 899px) {
+  .mitre-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 529px) {
+  .mitre-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .mitre-card { padding: 9px; }
+  .mitre-name { font-size: 0.86rem; }
+  .mitre-nav { gap: 4px; }
+  .mitre-nav .icon-btn { padding: 8px 5px; font-size: 0.76rem; }
 }
 
 /* Arsenal Filter & Cards */
@@ -1156,29 +1240,6 @@ td strong {
   gap: 12px;
 }
 
-/* ==========================================================================
-   MITRE OPSEC NOTE (operator consideration in tactic detail)
-   ========================================================================== */
-.mitre-opsec {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-amber-soft);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  border-left: 3px solid var(--accent-amber);
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-}
-.mitre-opsec-tag {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-amber);
-  margin-bottom: 5px;
-}
 
 /* ==========================================================================
    NOISE BUDGET PILLS (OPSEC matrix)
@@ -1203,6 +1264,46 @@ td strong {
 /* ==========================================================================
    RESPONSIVE & PRINT
    ========================================================================== */
+.defense p, .defense li {
+  max-width: 86ch;
+}
+.defense :is(ul, ol) {
+  padding-inline-start: 1.4rem;
+}
+.defense li {
+  margin-bottom: 0.75rem;
+}
+.defense li::marker {
+  color: var(--accent-emerald);
+  font-weight: 700;
+}
+.defense a, #sec-fundamentos a, #sec-mitre a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+[data-theme="light"] :is(.defense, #sec-fundamentos, #sec-mitre) a {
+  color: #075e75;
+}
+.defense li:target, .defense li:has(a:target) {
+  background: var(--accent-cyan-soft);
+  outline: 4px solid var(--accent-cyan-soft);
+}
+.defense td:first-child {
+  color: var(--text-primary);
+}
+.defense th {
+  white-space: normal;
+}
+.defense td {
+  min-width: 8rem;
+}
+.defense td:last-child {
+  min-width: 13rem;
+}
+.defense .table-wrap {
+  scrollbar-color: var(--text-secondary) var(--bg-tertiary);
+}
+
 @media (max-width: 960px) {
   .mobile-menu-btn {
     display: inline-flex;
@@ -1222,7 +1323,60 @@ td strong {
   }
 }
 
+@media (min-width: 961px) and (max-width: 1210px), (max-width: 880px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .brand > span:last-child, .search-trigger .kbd {
+    display: none;
+  }
+  .topbar {
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .topbar-left {
+    gap: 8px;
+  }
+  .search-trigger {
+    justify-content: center;
+  }
+}
+@media (max-width: 500px) {
+  .search-trigger-left > span:last-child {
+    display: none;
+  }
+  .topbar .icon-btn, .search-trigger {
+    padding-inline: 8px;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .stat-card {
+    padding: 10px;
+    overflow-wrap: anywhere;
+  }
+  .stat-val {
+    font-size: 1.05rem;
+  }
+}
 @media print {
+  .defense {
+    --text-primary: #111;
+    --text-secondary: #222;
+    --bg-secondary: #fff;
+    --bg-tertiary: #eee;
+    --accent-cyan: #075e75;
+  }
+  .defense td, .defense td:last-child {
+    min-width: 0;
+  }
+  .defense tr, .defense .callout {
+    break-inside: avoid;
+  }
   .topbar, .sidebar, .copy-btn, .search-trigger, .hero-cta-row {
     display: none !important;
   }
